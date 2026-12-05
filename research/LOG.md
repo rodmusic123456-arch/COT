@@ -97,3 +97,48 @@ Macro reads (dashboard rule): USD Supportive, GBP Supportive, AUD Supportive, EU
 Contested (current vs fade): GBP/AUD, GBP/NZD, AUD/JPY, AUD/CHF, AUD/CAD, NZD/JPY, NZD/CHF.
 
 **Recommendation:** no change yet. Keep tracking. If the delayed report lands Monday, the tracker should be run on it (node research/track.js) to freeze picks.
+
+---
+
+## 2026-12-05 (Saturday run)
+
+**Data:** main @ c2bc534 (Data update 2026-12-05T07:06Z). New COT 2026-12-01 (released Fri 4 Dec) is in: scorecard pending week = 2026-12-01, so the Friday update ran as normal. The delayed 2026-11-24 report landed Mon 30 Nov and that week is now final. backtest.json has rows to 2026-11-24, r1 complete to 2026-11-17. Engine check: components for 2026-12-01 recomputed with cot.loadHistories / E.computeCOTMetricsAt / E.backtestComponent / E.scoreCOTPair match docs/data.json exactly.
+
+**Scorecard**
+- Week 2026-11-24 (traded 30 Nov–4 Dec): current calls 9 of 21 worked (43%), avg −0.65% (dollar rally: USD/CHF, CAD/CHF, metals and EUR/CHF shorts all lost). Scorecard fade list 6 of 13 (46%), avg −0.03%.
+- Week 2026-11-17 re-stamped since last log: current 9/21, −0.11%; fade 4/10, −0.10%.
+- Running: current 47.1% / −0.08% (4,088 calls), 112 of 256 weeks positive (44%). Years 2022 50%/−0.07, 2023 43%/−0.20, 2024 45%/−0.13, 2025 49%/+0.11, 2026 47%/−0.10.
+- Scorecard fade list: 54.2% / +0.08 (2,492), 138 of 248 weeks positive (56%). 2026 56%/+0.14.
+- Recent (backtest r1, to 2026-11-17): last 8w current 57%/+0.30 (3/8 weeks positive) vs fade 45%/−0.17 (4/8); 13w 51%/+0.04 (4/13) vs 56%/+0.16 (8/13); 26w 45%/−0.22 (8/26) vs 61%/+0.28 (19/26); 52w 47%/−0.05 vs 55%/+0.11.
+
+**Tracker (research/track.js)**
+- 2026-11-24 picks were never frozen (report came Monday after the Saturday run). Added today from backtest.json scores (point-in-time, no look-ahead) and flagged `late` in fade_track.json. 2026-12-01 picks frozen today.
+- Scored (final, Mon→Mon): 2026-11-17 current 43%/−0.11 (21), fade 40%/−0.10 (10). Weeks scored: 1.
+- Provisional 2026-11-24 (entry close → latest close): current 33%/−0.82 (21), fade 62%/+0.39 (13). Differs from the scorecard (fade 46%/−0.03) because the scorecard exits on Friday night quotes and the tracker on prices.json closes; the Friday 4 Dec close in prices.json was stamped before the late-Friday move for some pairs. Final number next Saturday.
+- No change to track.js timing this week. Process note: when a COT report is delayed to Monday, the next Saturday run should backfill that week as done today.
+
+**New tests (research/t5.js, t6.js)**
+- Fade + positioning agreeing (fade direction = sign of pos): 53%/+0.07 (813), weekly 54% of 212, vs pos against 55%/+0.09. No help. Rejected.
+- **Fade filtered by acceleration.** When momentum is still strongly accelerating in the same direction (acc same sign as mom and |acc| > 40), fading has done badly: 42% / −0.17 (246 calls, 77 weeks), IS 39%/−0.26, OOS 47%/−0.05 (weekly OOS 38% of 29). Years 2022 36%, 2023 50%/+0.23, 2024 36%, 2025 45%, 2026 47%/+0.08. Fade list with those removed: 56%/+0.11 (2,232), weekly 58% of 245 (full list 56%), IS 57%/+0.14, OOS 53%/+0.05 (full 52%/+0.04); 2w 57%/+0.24 weekly 60% of 123. Filtered beats full list in 46 weeks, worse in 29.
+  Threshold check: acc>20 excluded 50%/+0.02; >30 47%/−0.05; >40 42%/−0.17; >50 41%/−0.28; >60 41%/−0.42 overall, but OOS is not monotone (>50: OOS 55%/+0.16; >60 OOS 62%/+0.21 on 29 calls) and 2026 is positive at every threshold. So: strong in 2022–2024, gone in 2025–26. Gain to the kept list OOS is ~+0.01%/call. **Watch item, not a change.** Matters this week: 8 of the 12 fade picks fall in this bucket.
+- Crowded weeks: fade weeks with ≥12 picks 56%/+0.11, weekly 62% of 101 (OOS 58% of 40); ≤6 picks 53%/+0.15 but OOS 44%. No reason to distrust a big fade week.
+- Current calls in thin weeks (≤8 calls): 50%/−0.01 on 60 calls / 9 weeks. Too small.
+- Current calls with a CAD leg: 47%/−0.03 (846). Nothing special.
+- Current oil calls: 49%/−0.35 (255, IS −0.68). Current gold calls 52%/+0.12 but 2026 29%/−1.15 (14).
+- **News tilt re-check (29 weeks):** current calls AGAINST tilt 55%/+0.39 (126 calls) but only 11 of 29 weeks positive (38%); WITH tilt 41%/−0.16 (111), 13 of 28 weeks (46%). The per-call edge comes from a few big weeks and does not survive one-vote-per-week. Downgraded; check again at ~40 weeks then drop if still so.
+- Watch items: metals fade 56%/+0.98 (178; IS 51%/+0.26, OOS 67%/+2.60, mostly 2026), oil fade 47% (OOS 37%), fade |mom|>80 57%/+0.10 weekly 59% of 120 (OOS 62% of 47). Unchanged in substance.
+
+**Setups watchlist for week of 7–11 Dec (from COT 2026-12-01)**
+Macro reads (dashboard rule): USD Supportive, GBP Supportive, AUD Supportive, EUR Mixed, JPY Mixed, CHF Mixed, CAD Weak, NZD Weak.
+Current calls (8): USD/CAD BUY 24.8, EUR/CAD BUY 21.2, GBP/CAD BUY 20.1, CAD/JPY SELL −25.8, CAD/CHF SELL −30.2, XAU SELL −21.0, WTI SELL −28.3, Brent SELL −27.3.
+Fade list (12, all SELL): EUR/USD (mom 65.4), AUD/USD (40.8), EUR/GBP (45.1), EUR/JPY (93.1), EUR/CHF (54.9), EUR/CAD (90.2), GBP/JPY (48.0), GBP/CAD (45.1), AUD/JPY (68.6), AUD/CAD (65.7), NZD/JPY (63.4), NZD/CAD (60.5). Agreements: none.
+1. EUR/USD SELL: fade, mom +65.4, acc 8.7 (not accelerating), pos −49.8 also bearish; macro agrees. Last 1.0830, wk −1.3%, at the 1m low.
+2. EUR/GBP SELL: fade, mom +45.1, acc 1.3; macro agrees. Last 0.8336, wk −0.4%, ~21% of a narrow range.
+3. EUR/CHF SELL: fade, mom +54.9, acc 38.7 (just under 40); macro neutral. Last 0.9231, wk +0.8%, ~80% of range.
+4. AUD/USD SELL: fade, mom +40.8 (barely), acc 28.9; macro neutral (both Supportive). Last 0.6586, wk −0.8%, at 1m low.
+5. CAD/CHF SELL: strongest current call (−30.2), mom −35.3; macro agrees. Last 0.5989, wk +2.2%, at the 1m high.
+6. CAD/JPY SELL: current call (−25.8), mom +2.9; macro agrees. Last 112.88, wk +1.0%, ~82% of range.
+Contested: EUR/CAD and GBP/CAD (current BUY, fade SELL). Lower-confidence fades (strongly accelerating momentum): EUR/JPY, GBP/JPY, AUD/JPY, NZD/JPY, EUR/CAD, GBP/CAD, AUD/CAD, NZD/CAD. Left out: oil and gold current calls.
+Key events: RBA Tue 8 Dec 03:30; RBNZ Wed 9 Dec 01:00; BoC Wed 9 Dec 14:45; Fed Wed 9 Dec 19:00; SNB Thu 10 Dec 08:30; US CPI Thu 10 Dec 13:30; UK GDP Fri 11 Dec 07:00 (UK time).
+
+**Recommendation:** no change yet. Still checking: tracker weeks (1 of 10 scored), the acceleration filter on the fade list (needs it to hold OOS), news tilt on weekly votes.
