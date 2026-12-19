@@ -82,3 +82,7 @@ const last = T.weeks[T.weeks.length - 1];
 console.log(`\nPicks for COT week ${last.cot} (entry = first close after ${addDays(last.cot, 3)}):`);
 console.log('Current calls: ' + last.current.map(c => `${c.pair} ${c.dir > 0 ? 'BUY' : 'SELL'} (${c.score})`).join(', '));
 console.log('Momentum fade: ' + last.fade.map(c => `${c.pair} ${c.dir > 0 ? 'BUY' : 'SELL'} (mom ${c.mom})`).join(', '));
+
+// 2026-12-19: also run the hybrid trial (positioning from every report, momentum/acceleration weekly from the Friday report).
+console.log('\n===== HYBRID TRIAL (research/hybrid.js) =====');
+console.log(require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'hybrid.js')], { cwd: root }).toString());
