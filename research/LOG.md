@@ -187,3 +187,51 @@ Contested (current BUY, fade SELL): GBP/USD, GBP/CHF, GBP/CAD, AUD/CHF, AUD/CAD,
 Key events (UK time, from macro notes): CA CPI Mon 14 Dec 13:30; US PPI Tue 15 Dec; UK CPI Wed 16 Dec 07:00; US retail sales Wed 16 Dec 13:30; NZ Q3 GDP Wed 16 Dec 21:45; AU jobs Thu 17 Dec 00:30; **BoE Thu 17 Dec 12:00** (close call); **ECB Thu 17 Dec 13:15** (rise expected); JP CPI Thu 17 Dec 23:30; **BoJ Fri 18 Dec** (rise expected, time not in data); CA retail sales Fri 18 Dec.
 
 **Recommendation:** no change yet. Two things to look at (not code changes): (1) the macro calendar feed came back empty this Saturday; (2) the fade's 8-week slump — keep scoring; the rule stays on watch, not promoted. Still checking: tracker weeks (2 of 10 scored), acceleration filter OOS, news tilt at ~40 weeks.
+
+---
+
+## 2026-12-19 (Saturday run)
+
+**Data:** main @ 87502d8 (Data update 2026-12-19T06:56Z, Saturday morning; again no Friday 23:00 UK commit). Scorecard pending week = **2026-12-16** (a Wednesday). Week 2026-12-08 is final; a week **2026-12-14** (a Monday) is "running".
+
+**BIG CHANGE: the CFTC now publishes the COT report twice a week.** From 16 Dec 2026, Monday positions are released Wednesday and Wednesday positions Friday, both 15:30 ET (CFTC release 9336-26, 14 Dec 2026; plan announced in 9316-26, 27 Oct). The data feed picked up both: cot_history.json now has rows 2026-12-08 (Tue), 2026-12-14 (Mon), 2026-12-16 (Wed). Effects on the live system (nothing changed by me; for Blaze to decide):
+1. **Momentum and acceleration change meaning.** The engine counts rows, not days: momentum = net − average of the last 4 rows (was ~4 weeks, now ~1.5 weeks), acceleration = change in the CFTC's own "change since last report" (now a 2-day change), and the percentile history mixes old weekly values with new short-window ones. research/comp2.js compares the live 2026-12-16 components with a weekly-equivalent version (Monday row dropped): positioning is unchanged, but momentum shrinks and acceleration flips sign in many pairs. Examples (live vs weekly-equiv): EUR/CHF mom 35.0 vs 82.8, EUR/JPY 54.4 vs 84.4, USD/CHF 65.0 vs 89.6; GBP/USD score −8.3 vs −22.4, USD/JPY 17.5 vs 29.6, EUR/JPY −22.2 vs −12.9, WTI −41.9 vs −60.6. So the scores differ by up to ~19 points and which pairs cross ±20 changes (live: 14 calls; weekly-equiv: 16, adds GBP/USD S, USD/JPY B, NZD/CAD B, drops EUR/JPY S). The 2026-12-14 Monday row already swung hard (EUR/USD mom +68.1 on 12-08 → −4.2 on 12-14 → −30.1 on 12-16).
+2. **Scorecard weeks overlap.** Each report becomes a "week" with release = COT date + 3 days (Mon+3 = Thu, actual release Wed; Wed+3 = Sat, actual Fri). Week 2026-12-14 entered Fri 18 Dec and is running; week 2026-12-16 enters on the next price after Sat 19 Dec. From now on two overlapping weeks per calendar week will be counted, double-weighting the running win rate.
+3. **backtest.json** now has a 2026-12-14 row; future rows will be twice weekly. Research scripts must keep one row per week (I exclude week >= 2026-12-14 for now).
+4. A real side effect in the data: currency futures open interest fell 30–40% on 12-16 (December contract expiry); net positions barely moved.
+
+**Proxy test (research/t8.js):** with weekly history, shorten the momentum window to 2 weeks (≈ what 4 twice-weekly rows cover) and rebuild every week with the engine (K=4 sanity: matches backtest.json within 0.05).
+- Current calls K=2: 48%/−0.03 (4,118), wk 47% of 257, IS 48%/−0.11, OOS 50%/+0.09 vs live K=4 47%/−0.07, wk 44%, IS 46%/−0.13, OOS 49%/+0.02. Avg better in 4 of 5 years (2023 −0.22 vs −0.20 worse). Small gain, not enough to act on by itself.
+- Fade FX |mom|>40 K=2: 53%/+0.08 (2,554), wk 56% of 245, IS 55%/+0.13, OOS 50%/+0.00 vs K=4 54%/+0.08, wk 56%, OOS 52%/+0.04. 2w fade K=2 55%/+0.17 vs 56%/+0.19.
+- Conclusion: a consistently shorter momentum window would not break either rule. What cannot be tested is the transition the live engine is in now (old weekly history mixed with twice-weekly rows), which distorts percentiles for months. The cleanest fix is to feed the engine one report per week (the Wednesday one, released Friday), keeping the 4 years of research valid, and to keep one scorecard week per calendar week.
+- The acceleration filter on the fade (watch item) is not usable live while acceleration is built from 2-day changes.
+
+**Scorecard**
+- Week 2026-12-08 (traded 14–18 Dec): current calls 3 of 13 worked (23%), avg −0.79% (winners: USD/CAD buy, CAD/JPY and CHF/JPY sells; silver and Brent shorts lost big, +3.4%/+3.6% against; GBP, AUD and NZD longs lost). Scorecard fade list **16 of 16 (100%), avg +0.67%** (broad dollar/yen/CAD strength after Fed/BoJ/ECB week).
+- Running: current 47.1% / −0.07% (4,109 calls), 113 of 258 weeks positive (44%). Years 2022 50%/−0.07, 2023 43%/−0.20, 2024 45%/−0.13, 2025 49%/+0.11, 2026 47%/−0.08.
+- Scorecard fade list: 54.4% / +0.09 (2,520), 140 of 250 weeks positive (56%).
+- Recent: last 4w current 46%/−0.09 vs fade 59%/+0.16; 8w 61%/+0.45 vs 45%/−0.16; 13w 54%/+0.19 vs 50%/−0.05; 26w 45%/−0.19 vs 63%/+0.27.
+- Week 2026-12-14 (running, partial): current 6/13, +0.19; fade 6/15, 0.00.
+
+**Tracker (research/track.js)**
+- Change: CFTC twice-weekly. The tracker keeps one report per week, the Wednesday one (latest in docs/data.json at the Saturday run). Wed+3 = Sat so entry is still the Monday close; timing rule unchanged. Monday reports (2026-12-14) are not tracked. Fixed the "trading from" label. For 2026-12-16 the frozen week also stores `fadeWk` / `currentWk` (weekly-equivalent picks) for comparison.
+- Final scored weeks: 3. 2026-12-01: current 88%/+2.01 (8), fade 33%/−0.18 (12). Totals: current 52%/+0.09 (50), 1/3 weeks positive; fade 40%/−0.08 (35), 1/3. 2w: current 52%/−0.07 (42), fade 52%/+0.44 (23).
+- Provisional 2026-12-08: current 23%/−0.92 (13), fade 100%/+0.62 (16). Final next Saturday.
+- 2026-12-16 picks frozen: 14 current, 14 fade (weekly-equiv: 16 current, 15 fade).
+
+**Last week's watchlist check (14–18 Dec, scorecard moves):** EUR/JPY SELL won (−1.01%), NZD/JPY SELL won (−0.37%), EUR/USD SELL won (−1.08%), CAD/JPY SELL won (−0.09%), EUR/GBP SELL lost (+0.04%), EUR/CHF SELL won (−0.39%). 5 of 6, avg +0.48% in the setup's direction. (Two weeks of watchlists: 9 of 12.)
+
+**Setups watchlist for week of 21–24 Dec (from COT 2026-12-16; Christmas week, thin markets, 25 Dec closed)**
+Macro reads (dashboard rule, research/macroread.js): USD Supportive, GBP Supportive, AUD Supportive, EUR Mixed, JPY Mixed, CHF Mixed, CAD Weak, NZD Weak.
+Current calls (14): EUR/USD SELL −39.7, AUD/USD SELL −31.0, NZD/USD SELL −28.0, USD/CHF BUY 24.3, USD/CAD BUY 43.2, EUR/GBP SELL −31.4, EUR/JPY SELL −22.2, GBP/AUD BUY 22.7, GBP/CAD BUY 34.9, CAD/JPY SELL −25.7, XAU SELL, XAG SELL, WTI SELL, Brent SELL.
+Fade list (14, all SELL): USD/JPY 84.5, USD/CHF 65.0, USD/CAD 80.6, EUR/JPY 54.4, EUR/CAD 50.5, GBP/JPY 71.8, GBP/CHF 52.4, GBP/CAD 68.0, AUD/JPY 91.6, AUD/CHF 72.2, AUD/CAD 87.7, NZD/JPY 81.6, NZD/CHF 62.1, NZD/CAD 77.7. Effectively one bet: JPY/CHF/CAD up.
+1. EUR/JPY SELL: both lists (score −22.2, mom +54.4, pos −68.6); caveat: weekly-equiv score is only −12.9, so the current-call half depends on the new cadence. Macro neutral. Now ~172.3–172.6, wk −0.9%, at 1m low.
+2. NZD/JPY SELL: fade (mom +81.6), pos −59.3, score −10.5; macro agrees. Won last week. Now 86.62, wk +0.3%, ~30% of 1m range.
+3. AUD/JPY SELL: fade (mom +91.6, strongest), pos −64.1; macro disagrees (AUD Supportive). Now 104.52, wk −0.4%, ~23%.
+4. EUR/USD SELL: strongest current sell (−39.7, pos −66.7), not on fade; macro agrees. Now 1.0669, wk −0.9%, at 1m low.
+5. EUR/GBP SELL: current −31.4, pos −45.8; macro agrees. Now 0.8352, wk +0.2%, ~43%.
+6. CAD/JPY SELL: current −25.7, pos −55.1; macro agrees (CAD Weak). Now 112.15, wk 0.0%, ~64%.
+Contested (current BUY, fade SELL): USD/CHF, USD/CAD, GBP/CAD. Yen risk: USD/JPY ~161.8, ~89% of range, Japan intervention talk.
+Key events (UK time, from macro notes; macro.json `upcoming` still EMPTY for the 2nd week): EUR consumer confidence Mon 21 Dec 15:00; CNY LPR Mon 21 Dec; AUD RBA minutes Tue 22 Dec 00:30; GBP final Q3 GDP Tue 22 Dec 07:00; USD Q3 GDP, durable goods, PCE Wed 23 Dec 13:30; CAD Oct GDP and BoC summary of deliberations Wed 23 Dec; JPY Ueda speech + Tokyo CPI Thu 24 Dec 23:30. No central bank decisions.
+
+**Recommendation:** make the engine and scorecard use one COT report per week (the Wednesday report, released Friday) now that the CFTC publishes twice weekly; until then treat momentum/acceleration-based numbers (and the fade list) with caution. Still checking: tracker weeks (3 of 10 scored), the macro calendar feed (empty two Saturdays running), news tilt at ~40 weeks.
