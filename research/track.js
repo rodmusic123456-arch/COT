@@ -6,6 +6,10 @@
 // week before last and prints the just-finished week as PROVISIONAL (not stored). Added 2026-11-28.
 // 2026-12-19: CFTC now publishes twice a week (Mon as-of -> Wed, Wed as-of -> Fri). The Saturday run freezes the
 // Wednesday report (latest in docs/data.json); Wed+3 = Sat, so entry is still the Monday close. Monday reports are not tracked.
+// 2026-12-26: Christmas week. The Wednesday 23 Dec report (due Fri 25 Dec) was not out on the Saturday run, so the
+// latest report is the Monday 21 Dec one (released Wed 23 Dec). It is frozen as this week's report with entryAfter =
+// 2026-12-27, so entry is still the Monday (28 Dec) close like every other tracked week. Optional per-week field
+// `entryAfter` overrides the COT date + 3 rule; `substitute` notes why.
 // Uses data/prices.json closes for both lists so the comparison is like for like.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
@@ -32,15 +36,18 @@ if (cot && !T.weeks.find(w => w.cot === cot)) {
     if (Math.abs(s) > 20) cur.push({ pair: r.Item, dir: s > 0 ? 1 : -1, score: s, mom: m });
     if (!COMM.test(r.Item) && Math.abs(m) > 40) fade.push({ pair: r.Item, dir: m > 0 ? -1 : 1, score: s, mom: m });
   }
-  T.weeks.push({ cot, added: today, current: cur, fade });
+  const wk = { cot, added: today, current: cur, fade };
+  if (new Date(cot + 'T12:00:00Z').getUTCDay() === 1) { // a Monday report standing in for the missing Wednesday one
+    wk.entryAfter = addDays(cot, 6); wk.substitute = 'Monday report (Wednesday report delayed by holiday); entry = Monday close after the Saturday run'; }
+  T.weeks.push(wk);
   if (!T.started) T.started = cot;
 }
 
 // 2. score
-function move(pair, cotDate, days) {
+function move(pair, cotDate, days, after) {
   const s = P[pair]; if (!s || !s.d) return null;
   const closes = s.c || s.p || s.close; if (!closes) return null;
-  const rel = addDays(cotDate, 3);
+  const rel = after || addDays(cotDate, 3);
   const ei = s.d.findIndex(d => d > rel); if (ei < 0) return null;
   const end = addDays(s.d[ei], days);
   if (end >= today) return null; // window not closed yet
@@ -49,8 +56,8 @@ function move(pair, cotDate, days) {
   return +((closes[xi] / closes[ei] - 1) * 100).toFixed(3);
 }
 for (const w of T.weeks) for (const k of ['current', 'fade']) for (const c of w[k]) {
-  if (c.r1 == null) { const m = move(c.pair, w.cot, 7); if (m != null) c.r1 = m; }
-  if (c.r2 == null) { const m = move(c.pair, w.cot, 14); if (m != null) c.r2 = m; }
+  if (c.r1 == null) { const m = move(c.pair, w.cot, 7, w.entryAfter); if (m != null) c.r1 = m; }
+  if (c.r2 == null) { const m = move(c.pair, w.cot, 14, w.entryAfter); if (m != null) c.r2 = m; }
 }
 fs.writeFileSync(F, JSON.stringify(T, null, 1));
 
@@ -71,15 +78,15 @@ for (const w of T.weeks) {
 console.log(`\nScored weeks: ${scored} (10-week comparison due when this reaches 10)`);
 for (const k of ['current', 'fade']) console.log(`${k.padEnd(8)} 1w: ${f(stat(tot[k].r1, 'r1'))} | 2w: ${f(stat(tot[k].r2, 'r2'))} | weeks positive: ${wv[k][0]}/${wv[k][1]}`);
 // provisional: weeks whose 1w window is still open (e.g. a Saturday run), entry close -> latest close. Printed only, never stored.
-function prov(pair, cotDate) { const s = P[pair]; if (!s || !s.d) return null; const c = s.c; const ei = s.d.findIndex(d => d > addDays(cotDate, 3));
+function prov(pair, cotDate, after) { const s = P[pair]; if (!s || !s.d) return null; const c = s.c; const ei = s.d.findIndex(d => d > (after || addDays(cotDate, 3)));
   if (ei < 0 || ei >= s.d.length - 1) return null; return (c[c.length - 1] / c[ei] - 1) * 100; }
 for (const w of T.weeks) for (const k of ['current', 'fade']) {
   const open = w[k].filter(c => c.r1 == null); if (!open.length) continue;
-  const v = open.map(c => { const m = prov(c.pair, w.cot); return m == null ? null : m * c.dir; }).filter(x => x != null);
+  const v = open.map(c => { const m = prov(c.pair, w.cot, w.entryAfter); return m == null ? null : m * c.dir; }).filter(x => x != null);
   if (v.length) console.log(`PROVISIONAL ${w.cot} ${k}: ${(100 * v.filter(x => x > 0).length / v.length).toFixed(0)}% win, ${(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2)}% avg (${v.length}), entry close -> latest close, not final`);
 }
 const last = T.weeks[T.weeks.length - 1];
-console.log(`\nPicks for COT week ${last.cot} (entry = first close after ${addDays(last.cot, 3)}):`);
+console.log(`\nPicks for COT week ${last.cot} (entry = first close after ${last.entryAfter || addDays(last.cot, 3)})${last.substitute ? ' [' + last.substitute + ']' : ''}:`);
 console.log('Current calls: ' + last.current.map(c => `${c.pair} ${c.dir > 0 ? 'BUY' : 'SELL'} (${c.score})`).join(', '));
 console.log('Momentum fade: ' + last.fade.map(c => `${c.pair} ${c.dir > 0 ? 'BUY' : 'SELL'} (mom ${c.mom})`).join(', '));
 

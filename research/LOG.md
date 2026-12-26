@@ -243,3 +243,54 @@ Blaze wants the latest COT data used all the time, with momentum kept weekly fro
 - **Tracking (research/hybrid_track.json):** every report gets frozen picks: hybrid calls (|score|>20), hybrid fade (FX, |weekly mom|>40, against momentum), and the live calls for the same report (from docs/scorecard.json). Entry = first close after the real release day (report date + 2); 1-week hold. Wed-release and Fri-release picks are scored separately (they overlap in time). The Saturday run backfills the Wednesday-release report from the COT data (point-in-time, no look-ahead). `node research/track.js` now also runs hybrid.js.
 - **Review:** after ~10 Fri-release and ~10 Wed-release reports (around late Feb 2027): does hybrid beat live on hit rate and avg move, and do the mid-week (Wed-release) picks add anything over the Friday ones? Too small to act on before then.
 - First picks: 2026-12-14 (Wed release; momentum from 2026-12-08): hybrid calls USD/CAD BUY 35.8, WTI SELL −27.4 and others, see json. 2026-12-16 (Fri release): hybrid 16 calls vs live 14 — hybrid adds GBP/USD SELL, USD/JPY BUY, NZD/CAD BUY and drops EUR/JPY SELL; hybrid fade = 15 pairs (adds EUR/CHF), all SELL vs JPY/CHF/CAD/USD. So in the hybrid, EUR/JPY is a fade-only setup, not a both-lists agreement; USD/JPY becomes contested (hybrid BUY 29.8, fade SELL).
+
+---
+
+## 2026-12-26 (Saturday run, Christmas week)
+
+**Data:** main @ bf75c5b (Data update 2026-12-26T06:56Z; again no Friday 23:00 UK commit, the update ran Saturday morning). Status "AWAITING NEW COT". **The Wednesday 23 Dec report (normally released Fri 25 Dec) is not in: Christmas Day.** It is most likely published Mon 28 Dec (not confirmed). So the scorecard pending week is **2026-12-21, the Monday report released Wed 23 Dec**, not a Friday release. Weeks 2026-12-14 (Mon report) is final, 2026-12-16 (Wed report) is "running" (exits stamped on thin 25/26 Dec quotes). backtest.json rows to 2026-12-16 (twice weekly), r1 complete to 2026-12-08. Engine check: research/comp.js reproduces docs/data.json scores for 2026-12-21 exactly.
+**Data gaps:** docs/macro.json `upcoming` EMPTY for the 3rd Saturday running and data/calendar.json has no future events; event times below come from the written macro notes. The scorecard news tilt has been 0 on every call since week 2026-11-24 (no tilt data for four weeks).
+
+**Twice-weekly distortion, live example.** Live momentum on the 12-21 Monday report moved massively from the 12-16 report five days earlier: AUD/JPY +91.6 → −33.5, GBP/JPY +71.8 → −26.5, USD/JPY +84.5 → +32.6, AUD/USD +7.1 → −66.1, GBP/USD −12.6 → −59.0. The weekly-equivalent momentum (hybrid, still from 12-16) barely changed. So the live fade list flipped from "sell everything vs JPY/CHF/CAD/USD" (14 picks) to 8 picks that mostly BUY against the USD; only USD/CAD SELL and NZD/CAD SELL are fades under both versions. Live scores rose too (21 calls vs 14), mostly by momentum.
+
+**Scorecard**
+- Week 2026-12-14 (Mon report, traded 18–25 Dec): current 5 of 13 (38%), avg −0.11%; fade 7 of 15 (47%), avg −0.05%. AUD and NZD shorts lost (AUD/USD +1.24%, NZD/USD +0.97%), CAD/JPY short lost, USD/CHF/USD/CAD buys lost; Brent short −2.0% won, gold short won.
+- Week 2026-12-16 (running, 21–25 Dec, thin): current 2 of 14, −0.44%; fade 5 of 14, −0.03%. Yen weakened and AUD/NZD bounced.
+- Running: current 47.1% / −0.07% (4,122 calls), 113 of 259 weeks positive (44%). Years unchanged: 2022 50%/−0.07, 2023 43%/−0.20, 2024 45%/−0.13, 2025 49%/+0.11, 2026 47%/−0.08. Note the running totals now count overlapping Mon and Wed weeks (12-14 and 12-16).
+- Scorecard fade list: 54.3% / +0.08 (2,535), 140 of 251 weeks positive (56%).
+- Recent (scorecard, final weeks): last 4 current 45%/−0.05 (1/4 wks) vs fade 57%/+0.12 (2/4); 8w 57%/+0.28 vs 48%/−0.10; 13w 55%/+0.23 vs 48%/−0.08; 26w 44%/−0.24 vs 64%/+0.28.
+
+**Tracker (research/track.js)**
+- Change: the latest report at the Saturday run was a Monday one (Wednesday report delayed by Christmas). It is frozen as this week's tracked report with `entryAfter` = 2026-12-27, so entry is the Mon 28 Dec close like every other tracked week (`substitute` flag in fade_track.json). Generic rule added: a Monday report found at the Saturday run is entered after the following Sunday.
+- Final scored weeks: 4. 2026-12-08: current 23% / −0.63 (13), fade 94% / +0.58 (16). Totals: current 46% / −0.06 (63), 1 of 4 weeks positive; fade 57% / +0.13 (51), 2 of 4. 2w: current 56%/+0.09 (50), fade 54%/+0.43 (35).
+- Provisional 2026-12-16: current 29% / −0.33 (14), fade 64% / +0.08 (14). Final next Saturday.
+- 2026-12-21 picks frozen: 21 current, 8 fade.
+- Hybrid trial: Wed-release 2026-12-14 scored: live 23%/−0.32 (13), hybrid 35%/−0.16 (17), hybrid fade 44%/−0.24 (16). 2026-12-21 (Wed release) frozen; momentum still from 12-16, so hybrid fade = 15 SELLs vs JPY/CHF/CAD/USD; hybrid calls 14 (adds USD/JPY BUY 28.5, GBP/CAD BUY 29.5; drops EUR/JPY, GBP/JPY, AUD/JPY, AUD/CHF, NZD/JPY, CAD/CHF, CHF/JPY, EUR/CHF, AUD/NZD sells that the live engine has).
+- Next Saturday: the 23 Dec Wednesday report should be in (if released 28 Dec); the 30 Dec report is due Fri 1 Jan (New Year's Day) and may also slip. Freeze whatever is the latest Wednesday report; if it is again a Monday one, the new entryAfter rule applies.
+
+**New tests (research/t9.js; weekly rows only, weeks before 2026-12-14; IS 2022–24, OOS 2025–26)**
+- Baseline refresh: current 47%/−0.07 (4,103), wk 44% of 258 (OOS 50% of 101). Fade FX 54%/+0.08 (2,519), wk 56% of 250, IS 55%/+0.11, OOS 53%/+0.05.
+- **Holiday weeks** (COT date 15 Dec–3 Jan, 12 weeks, 3 OOS): current 55%/+0.06 (184), 8 of 12 weeks positive; fade 53%/+0.09 (148), 7 of 12. Too few weeks; no holiday rule. If anything the current calls have done slightly better than usual over the holidays.
+- Fade on USD pairs vs crosses: USD pairs 56%/+0.10 (713), wk 60% of 224, IS 54%/+0.10, OOS 59%/+0.12 (wk 64% of 85); crosses 54%/+0.08 (1,806), IS 56%/+0.11, OOS 50%/+0.02 (wk 51% of 93). USD pairs were not better in-sample and the yearly averages split 2–3, so not chosen; watch item (the OOS gap is notable).
+- Fade only the strongest picks per week (by |mom|): top-1 54%/+0.05 (IS 50%), top-3 55%/+0.12 (IS 56%/+0.18, OOS 55%/+0.03), top-5 56%/+0.10 (OOS 53%/+0.00). Better in-sample (2023–24) but not OOS (full list OOS +0.05). Concentrating does not help. Rejected.
+- Fade weeks where every pick points the same way (one big currency bet, like the last three weeks): 53%/+0.07 but only 31 weeks; mixed-direction weeks 54%/+0.09. No difference.
+- Fade vs current refresh: contested → follow fade 54%/+0.10 (1,573, wk 55% of 242); both agree 48%/+0.19 (52 calls, 42 weeks, too small); fade with no current call 55%/+0.04.
+- Acceleration filter (r1 now to 12-08): kept 56%/+0.11 (2,260), OOS 53%/+0.06; excluded 43%/−0.16 (259), wk 42% of 79, OOS 47%/−0.04 (wk 39% of 31). Unchanged; still watch only, and unusable live while acceleration is built from 2-day changes.
+- News tilt: counts frozen (no tilt since 11-24): against 55%/+0.39 (126, 11/29 wks), with 41%/−0.16 (111, 13/28). Still fails the weekly vote.
+
+**Last week's watchlist check (21–24 Dec, scorecard week 2026-12-16, running, thin holiday prices):** EUR/JPY SELL lost (+0.07%), NZD/JPY SELL lost (+0.87%), AUD/JPY SELL lost (+1.05%), EUR/USD SELL lost (+0.22%), EUR/GBP SELL lost (+0.08%), CAD/JPY SELL lost (+0.67%). 0 of 6, avg −0.49%. Three weeks of watchlists: 9 of 18. The yen-strength theme failed in Christmas week (USD/JPY ~161.8).
+
+**Setups watchlist for week of 28 Dec–1 Jan (from COT 2026-12-21, the Monday report; holiday week, 1 Jan closed, thin liquidity)**
+Macro reads (dashboard rule, research/macroread.js): USD Supportive, GBP Supportive, EUR Mixed, JPY Mixed, CHF Mixed, AUD Mixed (was Supportive), CAD Weak, NZD Weak.
+Current calls (21): EUR/USD S −46.5, GBP/USD S −36.9, AUD/USD S −54.0, NZD/USD S −31.9, USD/CHF B 26.1, USD/CAD B 52.3, EUR/JPY S −41.6, EUR/CHF S −20.4, GBP/JPY S −32.0, AUD/JPY S −49.2, AUD/CHF S −27.9, AUD/NZD S −22.1, NZD/JPY S −27.1, NZD/CAD B 20.4, CAD/JPY S −47.5, CAD/CHF S −26.2, CHF/JPY S −21.3, XAU S, XAG S, WTI S, Brent S.
+Fade list (8): EUR/USD B (mom −41.3), GBP/USD B (−59.0), AUD/USD B (−66.1), USD/CAD S (+70.6), GBP/NZD B (−48.7), AUD/NZD B (−55.8), NZD/CAD S (+60.3), CAD/CHF B (−43.9). Pair agreements: none.
+1. NZD/CAD SELL: fade under both live (mom 60.3) and weekly (93.2) momentum; current call is only a weak BUY 20.4 (pos 0). Macro neutral (both Weak). Last 0.7739, wk +0.3%, ~54% of 1m range.
+2. USD/CAD SELL: fade under both versions (60.3/90.9 weekly), acc 12.5; CONTESTED by the strongest current call (BUY 52.3, pos 57.2); macro disagrees (USD Supportive, CAD Weak). Last 1.4341, wk −0.7%, ~47%.
+3. GBP/NZD BUY: live fade (mom −48.7), no current call (score −5.0), pos +26.2; macro agrees (GBP Supportive, NZD Weak). Caveat: weekly momentum is only −5.5, so this pick exists because of the new twice-weekly cadence. Last 2.3709, wk −0.9%, at 1m low.
+4. AUD/JPY SELL: current call −49.2 (pos −70.9); weekly-momentum fade also SELL (99.4), live fade silent. Macro neutral. Lost last week. Last ~105.6, wk +1.5%, ~68%.
+5. AUD/USD SELL: strongest current sell −54.0 (pos −66.5); macro agrees (USD Supportive vs AUD Mixed). Contested by the live fade (BUY), but only because live momentum swung to −66 (weekly +8). Last 0.6526, wk +1.2%, ~52%.
+6. EUR/JPY SELL: current −41.6 (pos −72.2); weekly fade SELL (84.4). Macro neutral. Last ~172.8, wk −0.3%, ~4% (at 1m low).
+Contested: EUR/USD, GBP/USD, AUD/USD (current SELL, fade BUY); USD/CAD, NZD/CAD (current BUY, fade SELL); AUD/NZD (current SELL, fade BUY); CAD/CHF (current SELL, fade BUY). Left out: oil, gold, silver current calls.
+Key events (UK time, from macro notes; no calendar feed): JP industrial output, retail sales, BoJ summary of December opinions (week of 28 Dec, times not in data); CH KOF (week of 28 Dec); ES flash CPI Wed 30 Dec; **Fed minutes Wed 30 Dec 19:00**; CN factory PMIs Thu 31 Dec (AUD/NZD); 1 Jan holiday. No central bank decisions. Next week: US JOLTS 5 Jan 15:00, EZ flash CPI 6 Jan 10:00, US and CA jobs 8 Jan 13:30.
+
+**Recommendation:** no change yet beyond last week's (feed the engine one report per week, the Wednesday one released Friday). This week shows why: one Monday report flipped a third of the momentum readings and turned the fade list inside out. Still checking: tracker (4 of 10 weeks scored), fade on USD pairs (OOS), the empty calendar feed (3 weeks) and missing news tilt (4 weeks).
