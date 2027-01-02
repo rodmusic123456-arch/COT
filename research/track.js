@@ -10,6 +10,10 @@
 // latest report is the Monday 21 Dec one (released Wed 23 Dec). It is frozen as this week's report with entryAfter =
 // 2026-12-27, so entry is still the Monday (28 Dec) close like every other tracked week. Optional per-week field
 // `entryAfter` overrides the COT date + 3 rule; `substitute` notes why.
+// 2027-01-02: LIVE CHANGE (Blaze): the live system now keeps one report per week (the Wednesday report, released
+// Friday; Monday reports are removed from cot_history.json and go to data/cot_midweek.json only). docs/data.json
+// therefore never shows a Monday report unless it is a holiday week's only report; the Monday-substitute rule above
+// stays only for that case. The 2026-12-28 frozen week was removed (that report no longer exists in the live system).
 // Uses data/prices.json closes for both lists so the comparison is like for like.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
