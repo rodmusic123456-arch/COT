@@ -1,37 +1,37 @@
 {
- "asOf": "2026-12-26",
- "written": "Written 26 Dec 2026. Figures in the tables update automatically; these summaries are refreshed separately.",
+ "asOf": "2027-01-02",
+ "written": "Written 2 Jan 2027. Figures in the tables update automatically; these summaries are refreshed separately.",
  "themes": [
   [
-   "Strong US growth keeps Fed rate-rise bets high",
-   "The US economy grew at a 4.3% annual rate in July–September, the fastest in two years, confirmed on 23 Dec. The Fed’s preferred inflation gauge (PCE) was 3.8% on a year in November, and the core measure (without food and energy) rose to 3.4%. Markets put a Fed rise on 27 Jan at about 85% and another in March at about 63%. The US 10-year yield is just above 5%."
+   "Fed minutes point to more rate rises",
+   "Minutes of the Fed’s 8–9 Dec meeting, released on 30 Dec, showed “almost all” officials think further rises are likely, and a couple saw merit in a bigger half-point move. Most see the risks to inflation tilted upwards. Markets had put a rise on 27 Jan at about 85%. The US 10-year yield is just above 5% and the real (after-inflation) yield is near 2.9%."
   ],
   [
-   "The dollar stays near a 21-month high; the yen weakens further",
-   "The dollar held close to its strongest level in 21 months, helped by high US yields. The yen fell to about ¥161.8 per dollar. Bank of Japan Governor Ueda gave no signal on the timing of the next rise, so the weak yen persisted. The Australian dollar is down about 5% against a basket of currencies since November, the RBA said."
+   "The dollar has its best year since 2015",
+   "The dollar index ended 2026 near 107, up almost 9% on the year. The yen finished near ¥162 per dollar, close to its weakest this year; Japan spent about ¥27 trillion supporting it in 2026, and Finance Minister Katayama has warned she will act “whenever necessary”. The Australian and New Zealand dollars are near multi-year lows."
   ],
   [
-   "Oil spikes, then gives it back",
-   "Brent jumped to about $94 on 22 Dec after more tanker attacks and Houthi strikes on Saudi sites. It then fell more than 3% on 23 Dec after President Trump said the US had “no immediate plan” on Iran, and US crude stocks rose unexpectedly. Brent was near $90.5 on 24 Dec, about flat on the week, but still up about 48% this year."
+   "Oil ends the year with a jump",
+   "Brent rose about 7% on 31 Dec to $90.33 after a report that President Trump is again weighing strikes on Iran. Earlier in the week it fell for three days as US crude stocks rose by about 5 million barrels. Attacks on ships near Hormuz and Houthi strikes on Saudi Arabia continued. Brent rose about 48% in 2026, its biggest yearly gain in five years."
   ],
   [
-   "Growth outside the US looks softer",
-   "UK growth for July–September was revised down to 0.6% from 0.7%, and the economy was flat in October. Canada grew 0.2% in October, but an early estimate shows a 0.1% fall in November and the quarter is tracking flat, below the Bank of Canada’s forecast. RBA minutes showed Australia’s next move could be up or down."
+   "Inflation cools in Europe, housing slows in the UK",
+   "Spain’s inflation fell to 3.5% in December from 4.0%, more than the 3.7% expected, as fuel got cheaper. Euro area figures follow on 6 Jan. UK house prices fell 0.4% in December and are 0.1% lower than a year ago, Nationwide said. Switzerland’s KOF leading indicator fell for a third month."
   ],
   [
-   "Gold falls for a third week",
-   "Gold was near $3,640 on 24 Dec, down about 0.6% on the week and about 16% this year, its weakest year in over a decade. Silver was near $42.6, down about 40% this year. Expected Fed rises, a strong dollar and a real (after-inflation) US 10-year yield near 2.9% weigh on metals that pay no interest."
+   "Gold and silver end their worst year in decades",
+   "Gold ended 2026 near $3,577, down about 17%, its worst year since 2013. Silver ended near $42.3, down about 42%, its worst since 1981. High real yields, a strong dollar and expected Fed rises weigh on metals that pay no interest. Both bounced on 31 Dec as the Iran report lifted demand for safe havens."
   ],
   [
-   "Thin holiday trading ahead",
-   "Many markets were shut on 25 Dec and will close again on 1 Jan, and several close on 28 Dec (UK, Canada, Australia, New Zealand). Thin trading can make prices jump more than usual. Key dates: Fed meeting minutes on 30 Dec, China’s factory surveys on 31 Dec, euro area inflation on 6 Jan, and US and Canadian jobs reports on 8 Jan."
+   "A busy start to 2027",
+   "The first full week brings key data: US factory survey (ISM) and job openings on 5 Jan, Swiss inflation on 5 Jan, Australian inflation and euro area inflation on 6 Jan, and US and Canadian jobs reports on 8 Jan. US inflation follows on 13 Jan, and UK growth and US retail sales on 15 Jan."
   ]
  ],
  "cb": {
   "USD": {
    "bank": "Federal Reserve",
    "target": 2,
-   "note": "Raised by a quarter point to 4.00–4.25% on 9 Dec in a 12–0 vote, its second rise this year, and said inflation “remains elevated”. Officials’ median forecast points to about two more rises in 2027; markets put a rise on 27 Jan at about 85%."
+   "note": "Raised by a quarter point to 4.00–4.25% on 9 Dec in a unanimous vote. Minutes released on 30 Dec showed almost all officials expect further rises, and a couple saw merit in a half-point move; markets put a rise on 27 Jan at about 85%."
   },
   "EUR": {
    "bank": "European Central Bank",
@@ -47,7 +47,7 @@
   "JPY": {
    "bank": "Bank of Japan",
    "target": 2,
-   "note": "Raised by a quarter point to 1.50% on 18 Dec, the highest since 1995, in a 7–2 vote. On 24 Dec Governor Ueda said AI-related demand is now one factor in the timing and pace of rises, but gave no date for the next one. The next meeting is on 21–22 Jan."
+   "note": "Raised by a quarter point to 1.50% on 18 Dec, the highest since 1995, in a 7–2 vote. A summary of views released on 28 Dec showed the weak yen was a key reason to act, but set no timetable, and one member said a cut might be needed if growth faltered. The next meeting is on 21–22 Jan."
   },
   "CAD": {
    "bank": "Bank of Canada",
@@ -56,12 +56,12 @@
     2.4,
     "Nov"
    ],
-   "note": "Raised by a quarter point to 2.75% on 9 Dec, its second rise in a row. Minutes released on 23 Dec said the bank will look at incoming data before considering any further move; markets put a rise on 27 Jan at only about 20%."
+   "note": "Raised by a quarter point to 2.75% on 9 Dec, its second rise in a row, with a “clear consensus” to act against rising business costs. Most economists expect a hold on 27 Jan; RBC still sees two more rises in the first half of 2027, while TD sees no change."
   },
   "AUD": {
    "bank": "Reserve Bank of Australia",
    "target": 2.5,
-   "note": "Held at 4.85%, the highest since 2008, on 8 Dec in a unanimous vote, after five rises this year. The minutes said rates may need to go higher or lower and will likely stay restrictive for a time; markets price almost half a point of cuts in 2027."
+   "note": "Held at 4.85%, the highest since 2008, on 8 Dec in a unanimous vote, after five rises this year. The minutes said rates may need to go higher or lower; markets see roughly even odds of a cut by May, and the next decision is on 9 Feb."
   },
   "NZD": {
    "bank": "Reserve Bank of New Zealand",
@@ -70,7 +70,7 @@
     3.7,
     "Q3"
    ],
-   "note": "Raised by a quarter point to 3.00% on 9 Dec and said further rises are likely, though not at every meeting. It sees its rate rising gradually to about 3.5%; markets price at least half a point more next year. The next decision is on 10 Feb."
+   "note": "Raised by a quarter point to 3.00% on 9 Dec and said further rises are likely, though not at every meeting. Governor Breman has warned a long fall in the currency could become a problem; markets expect a hold on 10 Feb and a rise in March."
   },
   "CHF": {
    "bank": "Swiss National Bank",
@@ -88,15 +88,15 @@
   }
  },
  "stories": {
-  "USD": "The economy is running hot. Growth in July–September was confirmed at a 4.3% annual rate on 23 Dec, the fastest in two years, led by consumer spending (+3.9%) and business investment. In November, spending rose 0.4% while income rose 0.3%, so households saved less (4.2% of income). The Fed’s preferred inflation gauge (PCE) eased to 3.8% on a year from 3.9%, but the core measure rose to 3.4%, the highest since late 2023. The Fed raised rates to 4.00–4.25% on 9 Dec and markets put another rise on 27 Jan at about 85%. Unemployment is 4.0%. The 10-year yield is just above 5%. Next: Fed minutes 30 Dec (UK 19:00), job openings (JOLTS) 5 Jan (UK 15:00), December jobs report 8 Jan (UK 13:30).",
-  "EUR": "The ECB raised its deposit rate to 2.75% on 17 Dec, its third rise this year, and did not rule out more. Lagarde said the outlook is “highly, highly uncertain” and that wage deals due around the new year will be watched closely. Inflation fell to 3.7% in November from 4.0%, mainly as energy cooled; core inflation (without food and energy) is 2.4%. Staff forecasts see inflation at 3.1% in 2027. Growth is slowing: December’s business survey (PMI) fell to 51.3, a six-month low, and unemployment is 6.6%. Consumer confidence improved a little in December to −16.1 from −16.9, better than the −17 expected, but is still low. Pablo Hernández de Cos takes over as ECB president in February. Next: Spain inflation 30 Dec; euro area flash inflation 6 Jan (UK 10:00).",
-  "GBP": "The Bank of England held its rate at 4.00% on 17 Dec, but only by 5 votes to 4; four members wanted a rise, and many forecasters expect one in February. Growth for July–September was revised down to 0.6% from 0.7% (1.8% on a year), as building fell, and the economy was flat in October. Households’ real income was flat and the savings rate fell to 7.9%. Government borrowing in November was £8.7bn, less than the £10.2bn expected, helped by higher income tax receipts. Inflation held at 3.6% in November, with services at 3.7%. Unemployment is 4.7% and regular pay growth slowed to 3.4%. The household energy price cap rises in January. Next: a quiet holiday period; the next Bank of England decision is in February.",
-  "JPY": "The Bank of Japan raised its rate to 1.50% on 18 Dec, the highest since 1995 and its third rise this year. On 24 Dec Governor Ueda said strong AI-related exports and investment could push inflation up, and that AI is now one factor in how fast the bank raises rates, but he gave no date for the next rise. Tokyo’s core inflation (without fresh food) rose to 3.1% in December from 2.9%, a little below the 3.2% expected, partly because energy subsidies ended. Nationwide, inflation was 2.5% in November. The economy shrank at a 0.8% annual rate in July–September. The yen weakened to about ¥161.8 per dollar. Next: industrial output, retail sales and the BoJ’s summary of December views in the week of 28 Dec; BoJ meeting 21–22 Jan.",
-  "CAD": "The economy grew 0.2% in October, after a 0.3% fall in September, led by a 3.2% jump in mining and oil and gas. But shops and wholesalers had a weak month, and an early estimate shows a 0.1% fall in November. Growth in October–December is tracking about flat, below the Bank of Canada’s forecast of 0.8%. Inflation fell to 2.4% in November as petrol got cheaper. The bank raised its rate to 2.75% on 9 Dec, and minutes released on 23 Dec said it will assess new data before any further move. Markets put a rise on 27 Jan at only about 20%, and several banks expect a long hold. Next: December jobs report 8 Jan (UK 13:30); the bank next decides on 27 Jan.",
-  "AUD": "The Reserve Bank of Australia held its rate at 4.85%, the highest since 2008, on 8 Dec. Minutes released on 22 Dec showed the board sees scenarios where rates need to go higher and others where they could go lower, and expects to stay restrictive for a time. Inflation is high at 4.9% on a year in October, and staff expect it to stay above 3% until late 2027. But the economy is softening: house prices are falling faster than expected, and full-time jobs fell by 41,800 in November, though unemployment dipped to 4.8%. Markets price almost half a point of cuts in 2027. The Australian dollar is down about 5% against a basket of currencies since November. Next: China’s factory surveys 31 Dec; quarterly inflation 27 Jan and the RBA decision 9 Feb.",
-  "NZD": "The economy grew just 0.3% in July–September, below the 0.4–0.5% banks expected and half the 0.6% the Reserve Bank had forecast. Growth over the year was 1.7%, and April–June was revised down to zero growth. Building fell 1.2% and factories 0.6%. The RBNZ raised its rate to 3.00% on 9 Dec and said more rises are likely, though not at every meeting; markets price at least half a point more next year. Inflation is 3.7% (Q3) and the bank expects about 4.3% this quarter, driven by fuel costs. Unemployment is high at 5.7%. The kiwi is near an 18-year low against the strong US dollar. Next: no major local releases; China’s factory surveys 31 Dec; the RBNZ next decides on 10 Feb.",
-  "CHF": "The Swiss National Bank held its rate at 0% on 10 Dec for the sixth meeting in a row. Chairman Schlegel said medium-term price pressure has risen “only slightly so far”, but the bank will not hesitate to change policy if needed. Inflation is 1.4% (November), inside its 0–2% range, and 0.6% on the bank’s underlying measure. It forecasts inflation of 0.9% in 2027 and growth of 1.5% next year. Most economists expect a rate rise around June. The economy shrank 0.1% in July–September. The franc has been weak against a strong dollar, and the bank still stands ready to sell francs if needed. Next: KOF leading indicator in the week of 28 Dec; the SNB next decides on 18 Mar.",
-  "CNY": "China is shown because it drives AUD, NZD and commodity demand. The central bank left its lending rates unchanged on 21 Dec (1-year 3.00%, 5-year 3.50%) for the 19th month in a row, and policy is expected to stay “appropriately loose” in 2027. November data were weak at home: factory output grew 4.6% on a year, below the 5% forecast, and retail sales rose just 0.5%. Investment fell 8.9% in January–November, and new home prices fell for a 41st month, though at the slowest pace in 13 months. Trade is the bright spot: exports rose 30.2% on a year in November. Consumer prices are up only 0.6%. Next: official factory and services surveys (PMIs) for December on 31 Dec; manufacturing is forecast at 49.4 (below 50 means shrinking)."
+  "USD": "The economy is running hot. Growth in July–September was 4.3% at an annual rate, the fastest in two years. The Fed’s preferred inflation gauge (PCE) is 3.8% on a year, with the core measure (without food and energy) at 3.4%. Unemployment is 4.0%. The Fed raised rates to 4.00–4.25% on 9 Dec, and minutes released on 30 Dec showed almost all officials expect more rises; a couple even saw merit in a half-point move. Officials worry high inflation “could become entrenched”. Markets put another rise on 27 Jan at about 85%. The 10-year yield is about 5.06%, and the dollar had its best year since 2015. Next: factory survey (ISM) and job openings 5 Jan (UK 15:00), December jobs report 8 Jan (UK 13:30), inflation (CPI) 13 Jan (UK 13:30), retail sales 15 Jan (UK 13:30).",
+  "EUR": "The ECB raised its deposit rate to 2.75% on 17 Dec, its third rise this year, and did not rule out more. Lagarde said the outlook is “highly, highly uncertain” and that wage deals around the new year will be watched closely. Euro area inflation was 3.7% in November, and core inflation (without food and energy) 2.4%. Early signs for December look softer: Spain’s inflation fell to 3.5% from 4.0%, below the 3.7% expected, as fuel and package holidays got cheaper, though its core rate held at 2.6%. Growth is slowing; December’s business survey (PMI) was a six-month low and unemployment is 6.6%. Pablo Hernández de Cos takes over as ECB president in February. Next: French and German inflation 5 Jan; euro area flash inflation 6 Jan (UK 10:00); retail sales 8 Jan (UK 10:00).",
+  "GBP": "The Bank of England held its rate at 4.00% on 17 Dec, but only by 5 votes to 4; four members wanted a rise, and many forecasters expect one in February. Inflation is 3.6% (November), with services at 3.7%. Unemployment is 4.7% and regular pay growth has slowed to 3.4%. Growth for July–September was 0.6%, and the economy was flat in October. The housing market is cooling: Nationwide said prices fell 0.4% in December and are 0.1% lower than a year ago, the weakest since January 2024. It expects prices to rise about 1% in 2027 and the Bank rate to go “a little further” up. The household energy price cap rises in January. Next: November growth (GDP) 15 Jan (UK 07:00); December inflation 20 Jan.",
+  "JPY": "The Bank of Japan raised its rate to 1.50% on 18 Dec, the highest since 1995. A summary of the meeting, released on 28 Dec, showed the weak yen was a main reason to act, as higher import costs push prices up. Members set no timetable for the next rise, and one said the bank might even need to cut if the recovery stalled. Data were soft: factory output rose only 0.2% in November, well below the 1.2% expected, and retail sales growth slowed to 2.2% on a year. Tokyo’s core inflation is 3.1%. The yen ended the year near ¥162 per dollar; Japan spent about ¥27 trillion supporting it in 2026 and has warned it could act again. Next: market holiday 11 Jan; BoJ meeting 21–22 Jan.",
+  "CAD": "The economy grew 0.2% in October, but an early estimate shows a 0.1% fall in November, and growth in October–December is tracking about flat, below the Bank of Canada’s forecast. Inflation fell to 2.4% in November, or 2% without petrol. The bank raised its rate to 2.75% on 9 Dec. Its summary of the meeting showed a “clear consensus” to act because firms still plan to pass on higher costs, with producer prices (without energy) up about 5%. Most economists expect a hold on 27 Jan; RBC still sees two more rises by mid-2027, while TD expects no change. Oil’s jump at year-end helps Canada as a big exporter. Governor Macklem will step down in June. Next: December jobs report 8 Jan (UK 13:30); the bank decides on 27 Jan.",
+  "AUD": "The Reserve Bank of Australia held its rate at 4.85%, the highest since 2008, on 8 Dec. Its minutes showed the board sees cases for rates going higher or lower, and expects to stay restrictive for a time. Inflation is high at 4.9% on a year in October, but the economy is softening: house prices are falling faster than expected, and full-time jobs fell by 41,800 in November, though unemployment dipped to 4.8%. Markets see roughly even odds of a cut by May, and NAB expects a full point of cuts in 2027. The Australian dollar is near a 17-month low, around 65 US cents. Next: November inflation 6 Jan (UK 00:30), forecast to ease to 4.5%; quarterly inflation 27 Jan and the RBA decision 9 Feb.",
+  "NZD": "The economy grew just 0.3% in July–September, half the 0.6% the Reserve Bank had forecast, and April–June was revised down to zero growth. The RBNZ raised its rate to 3.00% on 9 Dec and said more rises are likely, though not at every meeting. Inflation is 3.7% (Q3) and the bank expects about 4.3% this quarter, driven by fuel costs. Unemployment is high at 5.7%. The kiwi is near an 18-year low, around 54 US cents, and Governor Breman has said a long fall in the currency could become a problem, as it makes imports dearer. Markets expect a hold on 10 Feb, a rise in March and a peak near 3.5%. Next: no major local releases; the RBNZ next decides on 10 Feb.",
+  "CHF": "The Swiss National Bank held its rate at 0% on 10 Dec for the sixth meeting in a row. Chairman Schlegel said it will not hesitate to change policy if needed, and it still stands ready to sell francs. Inflation is 1.4% (November), inside its 0–2% range, and the bank forecasts 0.9% in 2027. Most economists expect a rate rise around June. The outlook is dimming: the KOF leading indicator fell to 103.9 in December from 105.4, below the 105.6 expected and its third fall in a row, mainly because of weaker foreign demand. It is still above its long-run average of 100. The economy shrank 0.1% in July–September. Next: December inflation 5 Jan (UK 07:30), forecast 1.3%; the SNB next decides on 18 Mar.",
+  "CNY": "China is shown because it drives AUD, NZD and commodity demand. The official factory survey (PMI) rose slightly to 49.5 in December from 49.4, but stayed below 50, so factory activity shrank for a third month as new orders weakened. Services did better: the services index rose to 50.2 and the combined measure returned to growth at 50.4. In November, factory output grew 4.6% on a year and retail sales just 0.5%, while exports jumped 30.2%. Consumer prices are up only 0.6%. The central bank left lending rates unchanged on 21 Dec (1-year 3.00%, 5-year 3.50%) for the 19th month, and policy is expected to stay “appropriately loose” in 2027. Next: December inflation and trade figures are due in mid-January."
  },
  "commodities": {
   "oil": {
@@ -110,7 +110,7 @@
     "Brent"
    ],
    "what": "The price of crude oil. Brent is the global benchmark, WTI the US one.",
-   "now": "Brent jumped to about $94 on 22 Dec, then fell more than 3% to $90.65 on 23 Dec after President Trump said the US had “no immediate plan” on Iran. It was near $90.5 on 24 Dec, about flat on the week; WTI was near $80.9. Attacks on tankers off Iraq, the UAE and Oman continued, and Houthi forces claimed strikes on Saudi sites. But US crude stocks rose by about 0.8 million barrels against an expected fall, and regional exports are close to pre-war levels. Brent is still about 13% below late May (about $104), but up about 48% this year, its biggest yearly gain since 2021.",
+   "now": "Brent ended 2026 at $90.33, after a jump of about 7% on 31 Dec when a report said President Trump is again weighing major strikes on Iran; WTI ended near $80.9. Before that, prices fell for three days as US crude stocks rose by about 5 million barrels against an expected fall. Around 22 ships have been hit near the Strait of Hormuz since 1 Dec, and Houthi forces claimed new strikes on Saudi Arabia. Brent is roughly a fifth higher than in early July (about $77) and up about 48% in 2026, its biggest yearly gain in five years. Many forecasters still expect more supply than demand in 2027.",
    "links": "High oil helps oil exporters (CAD) and hurts importers (JPY, EUR). It feeds straight into inflation, which is why central banks have turned to raising rates; the recent fall eases some of that pressure."
   },
   "gold": {
@@ -122,7 +122,7 @@
     "XAU"
    ],
    "what": "Gold priced in US dollars. It pays no interest, so it competes with what investors can earn elsewhere.",
-   "now": "Around $3,640, down about 0.6% this week, its third weekly fall. It is about 19% lower than in late May (about $4,500), down about 16% this year, and about 35% below January’s record near $5,595. The main headwinds are a dollar near a 21-month high, a US 10-year yield just above 5% with a real yield near 2.9%, and bets of about 85% on another Fed rise in January. A slight dip in the dollar on 24 Dec gave it a small lift.",
+   "now": "Ended 2026 near $3,577, after a 1.6% bounce on 31 Dec as the Iran report lifted safe-haven demand. It still fell about 1.6% over the last five sessions. Gold is about 20% lower than in late May (about $4,500), down about 17% in 2026, its worst year since 2013, and about a third below January’s record. The main headwinds are a dollar that had its best year since 2015, a US 10-year yield just above 5% with a real yield near 2.9%, and Fed minutes pointing to more rises.",
    "links": "Gold tends to rise when real yields fall, the dollar weakens or fear spikes. It often moves with CHF and JPY as a safe haven, and with AUD, since Australia is a big producer."
   },
   "silver": {
@@ -134,7 +134,7 @@
     "XAG"
    ],
    "what": "Half precious metal, half industrial metal (solar panels, electronics), so it swings more than gold.",
-   "now": "Around $42.6, roughly flat this week after a bounce on 24 Dec. It is roughly 44% lower than in late May (about $76) and about 40% down this year, around 64% below January’s peak near $120. It faces the same rate and dollar headwind as gold, and weak Chinese demand for industrial metals adds to the pressure.",
+   "now": "Ended 2026 near $42.3 after a 4.5% jump on 31 Dec, but it was slightly down over the week. It is roughly 44% lower than in late May (about $76) and fell about 42% in 2026, its worst year since 1981, around 63% below January’s peak. It faces the same rate and dollar headwind as gold, and weak Chinese factory activity adds to the pressure.",
    "links": "Follows gold in direction but with bigger swings; weaker Chinese industry weighs on it."
   }
  }
