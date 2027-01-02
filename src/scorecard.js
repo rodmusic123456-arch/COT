@@ -192,4 +192,4 @@ function buildScorecard(store, priceStore, now, events) {
 function load() { return readJSON(FILE, { weeks: {} }); }
 function save(store) { writeJSON(FILE, store); }
 
-module.exports = { FADE_MOMENTUM, fadeDir, isRebuilt, weekNews, newsTilt, rebuildWeeks, rebuildCalls, rebuildFade, recordCalls, recordFade, buildScorecard, outcome, latest, load, save, FILE, WEEKS };
+module.exports = { FADE_MOMENTUM, FADE_EXCLUDE, fadeDir, isRebuilt, weekNews, newsTilt, rebuildWeeks, rebuildCalls, rebuildFade, recordCalls, recordFade, buildScorecard, outcome, latest, load, save, FILE, WEEKS };

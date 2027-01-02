@@ -213,6 +213,7 @@ details.mhow{margin-bottom:8px;font-size:12px}details.mhow summary{cursor:pointe
 <script src="macro-view.js"></script>
 <script src="scorecard-view.js"></script>
 <script src="rnd-view.js"></script>
+<script src="forecast-view.js"></script>
 <script>
 window.onerror = function (msg, src, line, col) {
   var m = document.getElementById('page');
@@ -242,7 +243,7 @@ let S = { page: 'home', tf: 'WEEKLY', filter: 'ALL', pair: 'EUR/USD', inst: 'EUR
 const TFS = ['DAILY','WEEKLY','MONTHLY','QUARTERLY','6 MONTH','ANNUAL'];
 const TFL = { 'DAILY':'Daily','WEEKLY':'Weekly','MONTHLY':'Monthly','QUARTERLY':'Quarterly','6 MONTH':'6 Month','ANNUAL':'Annual' };
 const FILTERS = ['ALL','BULLISH','BEARISH','EXTREME','REVERSAL','DIVERGENCE','ACCELERATING','MULTI TF ALIGNED'];
-const PAGES = [['home','MARKET COMMAND CENTRE'],['pair','PAIR ANALYSIS'],['inst','INSTRUMENT ANALYSIS'],['macro','MACRO & NEWS'],['score','SCORECARD'],['rnd','RESEARCH & DEVELOPMENT (R&D)'],['pos','POSITIONING'],['hist','HISTORICAL CONTEXT'],['res','RESEARCH / BACKTEST'],['gloss','GLOSSARY'],['meth','METHODOLOGY']];
+const PAGES = [['home','MARKET COMMAND CENTRE'],['pair','PAIR ANALYSIS'],['inst','INSTRUMENT ANALYSIS'],['macro','MACRO & NEWS'],['score','SCORECARD'],['fcast','COMING WEEK FORECAST'],['rnd','RESEARCH & DEVELOPMENT (R&D)'],['pos','POSITIONING'],['hist','HISTORICAL CONTEXT'],['res','RESEARCH / BACKTEST'],['gloss','GLOSSARY'],['meth','METHODOLOGY']];
 
 /* ============================== colour scale ============================== */
 /* One scale used everywhere: red -> orange -> grey (neutral zone) -> light green -> green */
@@ -1341,7 +1342,7 @@ function pMeth() {
 function render() {
   if (!P) return;
   chips(); nav(); controls();
-  const pages = { home: pHome, pair: pPair, inst: pInst, macro: () => window.MacroView ? MacroView.page() : '', score: () => window.ScoreView ? ScoreView.page() : '', rnd: () => window.RndView ? RndView.page() : '', pos: pPos, hist: pHist, res: pRes, gloss: pGloss, meth: pMeth };
+  const pages = { home: pHome, pair: pPair, inst: pInst, macro: () => window.MacroView ? MacroView.page() : '', score: () => window.ScoreView ? ScoreView.page() : '', rnd: () => window.RndView ? RndView.page() : '', fcast: () => window.ForecastView ? ForecastView.page() : '', pos: pPos, hist: pHist, res: pRes, gloss: pGloss, meth: pMeth };
   try { $('page').innerHTML = pages[S.page](); }
   catch (e) { $('page').innerHTML = '<div class="warn">Render error: ' + esc(e.message) + '</div>'; }
   const on = (id, fn) => { const el = $(id); if (el) el.onchange = fn; };

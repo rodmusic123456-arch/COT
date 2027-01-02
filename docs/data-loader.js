@@ -22,11 +22,13 @@
       var macro = getJSON('macro.json').catch(function () { return null; });
       var score = getJSON('scorecard.json').catch(function () { return null; });
       var rnd = getJSON('rnd.json').catch(function () { return null; });
-      return Promise.all([getJSON('data.json'), macro, score, rnd]).then(function (all) {
+      var forecast = getJSON('forecast.json').catch(function () { return null; });
+      return Promise.all([getJSON('data.json'), macro, score, rnd, forecast]).then(function (all) {
         var p = all[0];
         p.macro = all[1];
         p.scorecard = all[2];
         p.rnd = all[3];
+        p.forecast = all[4];
         var s = p.status || {};
         // Recomputed in the browser so "awaiting new COT" is correct even if the file is a few days old.
         p.live = E.cotDashStatus(

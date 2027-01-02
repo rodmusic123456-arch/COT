@@ -18,6 +18,7 @@ const macro = require('./macro');
 const scorecard = require('./scorecard');
 const midweek = require('./midweek');
 const rnd = require('./rnd');
+const forecast = require('./forecast');
 const { writeJSON, readJSON, localKey } = require('./util');
 
 /* ---------- table rows -> objects (empty cells dropped, dates as yyyy-MM-dd) ---------- */
@@ -260,6 +261,12 @@ function build(opts) {
   let rd = null;
   try { rd = rnd.buildRnd(histories, readJSON(prices.FILE, {}), score, now); } catch (e) { console.error('R&D build failed: ' + e.message); }
 
+  // Forecast: the coming week's command centre calls and momentum fade list, from the same rows. Never blocks the build.
+  let fc = null;
+  try {
+    fc = forecast.buildForecast(payload.data, { asOf: isoNow, cotDate: out.meta.cotKey, priceDate: out.meta.priceKey, dataStatus: st.dataStatus, tradesRun: !!(score.weeks || []).find(w => w.week === out.meta.cotKey && w.status === 'final') });
+  } catch (e) { console.error('Forecast build failed: ' + e.message); }
+
   // Mid-week check: the Monday report (not in the history) compared with the latest weekly report. Never blocks the build.
   let mid = null;
   try { mid = midweek.buildMidweek(now); } catch (e) { console.error('Mid-week check failed: ' + e.message); }
@@ -267,6 +274,7 @@ function build(opts) {
   if (opts.write !== false) {
     writeJSON(path.join(cfg.DOCS_DIR, 'data.json'), payload);
     if (mid) writeJSON(path.join(cfg.DOCS_DIR, 'midweek.json'), mid);
+    if (fc) writeJSON(path.join(cfg.DOCS_DIR, 'forecast.json'), fc);
     if (rd) { rnd.save(rd.store); writeJSON(path.join(cfg.DOCS_DIR, 'rnd.json'), rd.out); }
     scorecard.save(callStore);
     writeJSON(path.join(cfg.DOCS_DIR, 'scorecard.json'), score);
@@ -275,7 +283,7 @@ function build(opts) {
     if (backtest) writeJSON(path.join(cfg.DOCS_DIR, 'backtest.json'), backtest);
   }
 
-  return { payload: payload, backtest: backtest, check: check, macro: macroOut, scorecard: score, midweek: mid, rnd: rd && rd.out };
+  return { payload: payload, backtest: backtest, check: check, macro: macroOut, scorecard: score, midweek: mid, rnd: rd && rd.out, forecast: fc };
 }
 
 module.exports = { build, buildBacktest, validate, toObjects };
