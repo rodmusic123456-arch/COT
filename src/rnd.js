@@ -122,6 +122,8 @@ const TESTED = [
   ['Second most stretched pair (runner-up)', 'no', 50, -0.01, 58, 0.07, 'No edge in 2022 to 2024: only the top pick carries the effect.'],
   ['Only trade when the stretch is extra large', 'no', 58, 0.18, 55, 0.02, 'Fewer trades and no better.'],
   ['Stretch Fade, only when the stretch runs against the 13-week trend', 'promising', 60, 0.17, 77, 0.46, 'Idea from the trend research below. No better in 2022 to 2024, so not adopted; very strong since (35 weeks). Watching.'],
+  ['Stretch Fade, only when the 14-day relative strength index confirms overbought or oversold', 'no', 57, 0.15, 61, 0.26, 'Mean-reversion confirmation in the style of Karen Foo. Picks without the confirmation did as well or better, so it filters out good trades.'],
+  ['Fade daily relative strength index extremes on their own (below 30 buy, above 70 sell)', 'no', 53, 0.06, 57, 0.12, 'Lost money in 2022 and 2024.'],
   ['Stretch Fade, only in calmer (low-volatility) pairs', 'no', 64, 0.23, 66, 0.24, 'Better in only two of five years.'],
   ['STRETCH FADE: most stretched pair by positioning and price together, one a week', 'chosen', 60, 0.25, 63, 0.21, 'Won more than it lost in all five years; above the best of 200 random-pick runs (57.9%).']
 ];
@@ -133,6 +135,7 @@ const OUTSIDE = [
   ['Short-term currency momentum (1 to 4 weeks)', 'Raza and others, Journal of International Money and Finance (63 currencies)', 'Found short-term momentum rather than reversal across a wide set of currencies, up to 9% a year.', 'Our own test on these 28 pairs since 2022 found the opposite (stretches snap back). Ours fits the Stretch Fade; keep testing.'],
   ['Crowded positioning as a turning point', 'FXStreet practitioner article (2014 to 2026, four currencies)', 'Crowded positions more often carried on for another three months than reversed.', 'Matches our finding that positioning alone is weak; the edge only appears combined with a stretched price over one week.'],
   ['Economic surprise indices', 'Macrosynergy research note (2000 to 2026)', 'Growth surprises predicted next-day currency moves; the effect fades within about a week.', 'Too fast for a weekly plan, and we hold release results only since March 2026. Not now.'],
+  ['Karen Foo: sentiment plus mean reversion, London-session entries, fixed small risk', 'Third-party summaries and her public talk topics; no first-hand rulebook or audited record found', 'Her themes are reading crowd sentiment and fading stretched moves; the published rule sets (4-hour bias, 1-hour set-up, 15-minute entry, 0.5% risk, first target at 1.5 times the risk) come from second-hand articles that contradict each other.', 'Her core idea matches the Stretch Fade. Her overbought-or-oversold confirmation did not improve it on our data. Her intraday entries and partial exits need intraday prices to test; her risk rules are sound practice for trading the pick.'],
   ['Month-end rebalancing flows', 'Practitioner notes and a 2025 paper on stock and bond rebalancing', 'Pension and fund rebalancing moves prices in the last four days of the month.', 'No tested evidence for currencies found; mostly vendor claims. Rejected for now.']
 ];
 
