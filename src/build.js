@@ -17,6 +17,7 @@ const calendar = require('./calendar');
 const macro = require('./macro');
 const scorecard = require('./scorecard');
 const midweek = require('./midweek');
+const rnd = require('./rnd');
 const { writeJSON, readJSON, localKey } = require('./util');
 
 /* ---------- table rows -> objects (empty cells dropped, dates as yyyy-MM-dd) ---------- */
@@ -255,6 +256,10 @@ function build(opts) {
     console.error('Macro build failed: ' + e.message);
   }
 
+  // Research and development: the Stretch Fade trial (never changes the calls or the scorecard). Never blocks the build.
+  let rd = null;
+  try { rd = rnd.buildRnd(histories, readJSON(prices.FILE, {}), score, now); } catch (e) { console.error('R&D build failed: ' + e.message); }
+
   // Mid-week check: the Monday report (not in the history) compared with the latest weekly report. Never blocks the build.
   let mid = null;
   try { mid = midweek.buildMidweek(now); } catch (e) { console.error('Mid-week check failed: ' + e.message); }
@@ -262,6 +267,7 @@ function build(opts) {
   if (opts.write !== false) {
     writeJSON(path.join(cfg.DOCS_DIR, 'data.json'), payload);
     if (mid) writeJSON(path.join(cfg.DOCS_DIR, 'midweek.json'), mid);
+    if (rd) { rnd.save(rd.store); writeJSON(path.join(cfg.DOCS_DIR, 'rnd.json'), rd.out); }
     scorecard.save(callStore);
     writeJSON(path.join(cfg.DOCS_DIR, 'scorecard.json'), score);
     if (macroOut) writeJSON(path.join(cfg.DOCS_DIR, 'macro.json'), macroOut);
@@ -269,7 +275,7 @@ function build(opts) {
     if (backtest) writeJSON(path.join(cfg.DOCS_DIR, 'backtest.json'), backtest);
   }
 
-  return { payload: payload, backtest: backtest, check: check, macro: macroOut, scorecard: score, midweek: mid };
+  return { payload: payload, backtest: backtest, check: check, macro: macroOut, scorecard: score, midweek: mid, rnd: rd && rd.out };
 }
 
 module.exports = { build, buildBacktest, validate, toObjects };
