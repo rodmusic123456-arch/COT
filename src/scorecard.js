@@ -6,7 +6,7 @@
  * A "call" is a pair whose weekly COT pair score is at or beyond the bias line (+/-PAIR_BIAS_THRESHOLD):
  * bullish = expect the pair to rise, bearish = expect it to fall. "Strong" calls are at or beyond COT_DASH_STRONG.
  *
- * Each COT report (Tuesday positions) is published on Friday. Its calls are tracked over the following
+ * One COT report per week (Tuesday positions to 8 Dec 2026, then the Wednesday report; see src/cot.js) is published on Friday. Its calls are tracked over the following
  * trading week: entry = the first stored price after the Friday release (the same entry the Research page uses),
  * exit = the price one week later. While the week is still running, the latest price is used.
  *

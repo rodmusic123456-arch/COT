@@ -16,6 +16,7 @@ const prices = require('./prices');
 const calendar = require('./calendar');
 const macro = require('./macro');
 const scorecard = require('./scorecard');
+const midweek = require('./midweek');
 const { writeJSON, readJSON, localKey } = require('./util');
 
 /* ---------- table rows -> objects (empty cells dropped, dates as yyyy-MM-dd) ---------- */
@@ -254,8 +255,13 @@ function build(opts) {
     console.error('Macro build failed: ' + e.message);
   }
 
+  // Mid-week check: the Monday report (not in the history) compared with the latest weekly report. Never blocks the build.
+  let mid = null;
+  try { mid = midweek.buildMidweek(now); } catch (e) { console.error('Mid-week check failed: ' + e.message); }
+
   if (opts.write !== false) {
     writeJSON(path.join(cfg.DOCS_DIR, 'data.json'), payload);
+    if (mid) writeJSON(path.join(cfg.DOCS_DIR, 'midweek.json'), mid);
     scorecard.save(callStore);
     writeJSON(path.join(cfg.DOCS_DIR, 'scorecard.json'), score);
     if (macroOut) writeJSON(path.join(cfg.DOCS_DIR, 'macro.json'), macroOut);
@@ -263,7 +269,7 @@ function build(opts) {
     if (backtest) writeJSON(path.join(cfg.DOCS_DIR, 'backtest.json'), backtest);
   }
 
-  return { payload: payload, backtest: backtest, check: check, macro: macroOut, scorecard: score };
+  return { payload: payload, backtest: backtest, check: check, macro: macroOut, scorecard: score, midweek: mid };
 }
 
 module.exports = { build, buildBacktest, validate, toObjects };

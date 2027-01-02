@@ -50,10 +50,54 @@ async function fetchInstrument(name, code, sinceKey) {
   });
 }
 
-// Download new weeks for every instrument and merge them into the stored file.
-// Returns { added, errors }. A failing instrument keeps its stored history.
+/*
+ * One report per week (2 Jan 2027, Blaze's decision).
+ * Since 16 Dec 2026 the CFTC publishes twice a week: Monday positions (released Wednesday) and Wednesday positions
+ * (released Friday). The engine counts rows as weeks (momentum = net vs the last 4 rows, acceleration = change in the
+ * weekly change, percentiles over the weekly history), so the history keeps ONE report per calendar week (Mon-Sun):
+ *   - a week with a Wednesday report keeps it (the Friday release);
+ *   - a week with no Wednesday report (the old Tuesday series, or a holiday week whose Wednesday report was never
+ *     published, e.g. 23 Dec 2026) keeps its latest report;
+ *   - the newest week, if it holds only a Monday report, is not stored in the history: its Wednesday report is
+ *     still to come. That Monday report goes to data/cot_midweek.json for the mid-week check only (src/midweek.js).
+ * From the twice-weekly start the change fields are recomputed against the previous kept report, so the stored
+ * change is always a one-week change. Monday reports are never stored in cot_history.json.
+ */
+const MIDWEEK_FILE = path.join(cfg.DATA_DIR, 'cot_midweek.json');
+const TWICE_WEEKLY_FROM = '2026-12-14';
+const dow = k => new Date(k + 'T12:00:00Z').getUTCDay();
+function weekOf(k) { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((dow(k) + 6) % 7)); return d.toISOString().slice(0, 10); }
+
+// rows: one instrument's reports, oldest first. Returns { kept: [...], held: row|null }.
+function weeklyRows(rows, holdNewest) {
+  const groups = [];
+  rows.forEach(function (r) {
+    const w = weekOf(r.d), g = groups[groups.length - 1];
+    if (g && g.w === w) g.rows.push(r); else groups.push({ w: w, rows: [r] });
+  });
+  const kept = [];
+  let held = null;
+  groups.forEach(function (g, gi) {
+    const wed = g.rows.filter(r => dow(r.d) === 3);
+    if (wed.length) { kept.push(wed[wed.length - 1]); return; }
+    const last = g.rows[g.rows.length - 1];
+    if (holdNewest && gi === groups.length - 1 && g.rows.every(r => dow(r.d) === 1)) { held = last; return; }
+    kept.push(last);
+  });
+  const out = kept.map(function (r, k) {
+    if (k === 0 || r.d < TWICE_WEEKLY_FROM) return r;
+    const p = kept[k - 1];
+    return Object.assign({}, r, { cl: r.long - p.long, cs: r.short - p.short });
+  });
+  if (held && out.length) { const p = out[out.length - 1]; held = Object.assign({}, held, { cl: held.long - p.long, cs: held.short - p.short }); }
+  return { kept: out, held: held };
+}
+
+// Download new reports for every instrument, keep one per week in the stored history, and park a newest-week
+// Monday report in the mid-week file. Returns { added, errors }. A failing instrument keeps its stored history.
 async function updateCOT(log) {
   const store = readJSON(FILE, {});
+  const mid = { asOf: new Date().toISOString(), d: null, rows: {} };
   let added = 0;
   const errors = [];
 
@@ -67,14 +111,14 @@ async function updateCOT(log) {
       const fresh = await fetchInstrument(name, code, since);
       const byDate = {};
       have.forEach(function (r) { byDate[r.d] = r; });
-      let n = 0;
-      fresh.forEach(function (r) {
-        if (!byDate[r.d]) n++;
-        byDate[r.d] = r;
-      });
-      store[name] = Object.keys(byDate).sort().map(function (k) { return byDate[k]; });
+      fresh.forEach(function (r) { byDate[r.d] = r; });
+      const w = weeklyRows(Object.keys(byDate).sort().map(k => byDate[k]), true);
+      const before = {}; have.forEach(function (r) { before[r.d] = true; });
+      const n = w.kept.filter(r => !before[r.d]).length;
+      store[name] = w.kept;
+      if (w.held) { mid.rows[name] = w.held; mid.d = w.held.d; }
       added += n;
-      log(name + ': ' + n + ' new week(s), latest ' + store[name][store[name].length - 1].d);
+      log(name + ': ' + n + ' new week(s), latest ' + store[name][store[name].length - 1].d + (w.held ? ' (Monday report ' + w.held.d + ' held for the mid-week check)' : ''));
     } catch (e) {
       errors.push(name + ': ' + e.message);
       log(name + ': FAILED - ' + e.message);
@@ -82,10 +126,24 @@ async function updateCOT(log) {
   }
 
   writeJSON(FILE, store);
+  writeJSON(MIDWEEK_FILE, mid);
   return { added: added, errors: errors };
 }
 
 // Stored rows -> the shape the engine expects (what loadBacktestHistories produced in Sheets).
+function toEngineRows(rows) {
+  return rows.map(function (r) {
+    return {
+      date: new Date(r.d + 'T12:00:00Z'),
+      dateKey: r.d,
+      net: r.long - r.short,
+      changeLong: r.cl,
+      changeShort: r.cs,
+      changeNet: r.cl - r.cs
+    };
+  });
+}
+
 function loadHistories() {
   const store = readJSON(FILE, null);
 
@@ -102,16 +160,8 @@ function loadHistories() {
       throw new Error('Not enough COT history for ' + name + ' (' + rows.length + ' weeks).');
     }
 
-    out[name] = rows.map(function (r) {
-      return {
-        date: new Date(r.d + 'T12:00:00Z'),
-        dateKey: r.d,
-        net: r.long - r.short,
-        changeLong: r.cl,
-        changeShort: r.cs,
-        changeNet: r.cl - r.cs
-      };
-    });
+    // The stored history already holds one report per week; this is a no-op safety net.
+    out[name] = toEngineRows(weeklyRows(rows, false).kept);
   });
 
   return out;
@@ -136,4 +186,4 @@ function loadRecentReports(days) {
   return out;
 }
 
-module.exports = { updateCOT, loadHistories, loadRecentReports, FILE };
+module.exports = { updateCOT, loadHistories, loadRecentReports, weeklyRows, toEngineRows, FILE, MIDWEEK_FILE };
