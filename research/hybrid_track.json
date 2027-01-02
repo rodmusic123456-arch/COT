@@ -352,112 +352,128 @@
      "dir": -1,
      "score": -42.6,
      "pos": -66.7,
-     "mom": -6.8
+     "mom": -6.8,
+     "r1": 0.167
     },
     {
      "pair": "GBP/USD",
      "dir": -1,
      "score": -22.3,
      "pos": -20.8,
-     "mom": -3.2
+     "mom": -3.2,
+     "r1": 0.019
     },
     {
      "pair": "AUD/USD",
      "dir": -1,
      "score": -44.1,
      "pos": -62.2,
-     "mom": 8.1
+     "mom": 8.1,
+     "r1": 0.701
     },
     {
      "pair": "NZD/USD",
      "dir": -1,
      "score": -33.7,
      "pos": -57.4,
-     "mom": 2.3
+     "mom": 2.3,
+     "r1": 0.596
     },
     {
      "pair": "USD/JPY",
      "dir": 1,
      "score": 29.8,
      "pos": -1.9,
-     "mom": 91.2
+     "mom": 91.2,
+     "r1": 0.134
     },
     {
      "pair": "USD/CHF",
      "dir": 1,
      "score": 37.4,
      "pos": 27.9,
-     "mom": 89.6
+     "mom": 89.6,
+     "r1": -0.667
     },
     {
      "pair": "USD/CAD",
      "dir": 1,
      "score": 54.9,
      "pos": 53.2,
-     "mom": 90.9
+     "mom": 90.9,
+     "r1": -0.517
     },
     {
      "pair": "EUR/GBP",
      "dir": -1,
      "score": -20.3,
      "pos": -45.8,
-     "mom": -3.6
+     "mom": -3.6,
+     "r1": 0.144
     },
     {
      "pair": "GBP/AUD",
      "dir": 1,
      "score": 21.8,
      "pos": 41.3,
-     "mom": -11.4
+     "mom": -11.4,
+     "r1": -0.672
     },
     {
      "pair": "GBP/CAD",
      "dir": 1,
      "score": 32.6,
      "pos": 32.4,
-     "mom": 87.7
+     "mom": 87.7,
+     "r1": -0.496
     },
     {
      "pair": "NZD/CAD",
      "dir": 1,
      "score": 21.2,
      "pos": -4.2,
-     "mom": 93.2
+     "mom": 93.2,
+     "r1": 0.072
     },
     {
      "pair": "CAD/JPY",
      "dir": -1,
      "score": -25.1,
      "pos": -55.1,
-     "mom": 0.3
+     "mom": 0.3,
+     "r1": 0.657
     },
     {
      "pair": "XAU/USD",
      "dir": -1,
      "score": -29.8,
      "pos": -38.5,
-     "mom": -16.6
+     "mom": -16.6,
+     "r1": -0.432
     },
     {
      "pair": "XAG/USD",
      "dir": -1,
      "score": -46.2,
      "pos": -59.3,
-     "mom": -41.9
+     "mom": -41.9,
+     "r1": 0.831
     },
     {
      "pair": "WTI/USD",
      "dir": -1,
      "score": -60.7,
      "pos": -69.9,
-     "mom": -61.4
+     "mom": -61.4,
+     "r1": -1.387
     },
     {
      "pair": "Brent/USD",
      "dir": -1,
      "score": -39.7,
      "pos": -50,
-     "mom": -36.7
+     "mom": -36.7,
+     "r1": -0.181
     }
    ],
    "fade": [
@@ -465,163 +481,192 @@
      "pair": "USD/JPY",
      "dir": -1,
      "score": 29.8,
-     "mom": 91.2
+     "mom": 91.2,
+     "r1": 0.134
     },
     {
      "pair": "USD/CHF",
      "dir": -1,
      "score": 37.4,
-     "mom": 89.6
+     "mom": 89.6,
+     "r1": -0.667
     },
     {
      "pair": "USD/CAD",
      "dir": -1,
      "score": 54.9,
-     "mom": 90.9
+     "mom": 90.9,
+     "r1": -0.517
     },
     {
      "pair": "EUR/JPY",
      "dir": -1,
      "score": -12.8,
-     "mom": 84.4
+     "mom": 84.4,
+     "r1": 0.307
     },
     {
      "pair": "EUR/CHF",
      "dir": -1,
      "score": -5.1,
-     "mom": 82.8
+     "mom": 82.8,
+     "r1": -0.496
     },
     {
      "pair": "EUR/CAD",
      "dir": -1,
      "score": 12.4,
-     "mom": 84.1
+     "mom": 84.1,
+     "r1": -0.348
     },
     {
      "pair": "GBP/JPY",
      "dir": -1,
      "score": 7.5,
-     "mom": 88
+     "mom": 88,
+     "r1": 0.156
     },
     {
      "pair": "GBP/CHF",
      "dir": -1,
      "score": 15.1,
-     "mom": 86.4
+     "mom": 86.4,
+     "r1": -0.639
     },
     {
      "pair": "GBP/CAD",
      "dir": -1,
      "score": 32.6,
-     "mom": 87.7
+     "mom": 87.7,
+     "r1": -0.496
     },
     {
      "pair": "AUD/JPY",
      "dir": -1,
      "score": -14.3,
-     "mom": 99.4
+     "mom": 99.4,
+     "r1": 0.838
     },
     {
      "pair": "AUD/CHF",
      "dir": -1,
      "score": -6.7,
-     "mom": 97.7
+     "mom": 97.7,
+     "r1": 0.024
     },
     {
      "pair": "AUD/CAD",
      "dir": -1,
      "score": 10.8,
-     "mom": 99
+     "mom": 99,
+     "r1": 0.182
     },
     {
      "pair": "NZD/JPY",
      "dir": -1,
      "score": -3.9,
-     "mom": 93.5
+     "mom": 93.5,
+     "r1": 0.726
     },
     {
      "pair": "NZD/CHF",
      "dir": -1,
      "score": 3.7,
-     "mom": 91.9
+     "mom": 91.9,
+     "r1": -0.082
     },
     {
      "pair": "NZD/CAD",
      "dir": -1,
      "score": 21.2,
-     "mom": 93.2
+     "mom": 93.2,
+     "r1": 0.072
     }
    ],
    "live": [
     {
      "pair": "EUR/USD",
      "dir": -1,
-     "score": -39.7
+     "score": -39.7,
+     "r1": 0.167
     },
     {
      "pair": "AUD/USD",
      "dir": -1,
-     "score": -31
+     "score": -31,
+     "r1": 0.701
     },
     {
      "pair": "NZD/USD",
      "dir": -1,
-     "score": -28
+     "score": -28,
+     "r1": 0.596
     },
     {
      "pair": "USD/CHF",
      "dir": 1,
-     "score": 24.3
+     "score": 24.3,
+     "r1": -0.667
     },
     {
      "pair": "USD/CAD",
      "dir": 1,
-     "score": 43.2
+     "score": 43.2,
+     "r1": -0.517
     },
     {
      "pair": "EUR/GBP",
      "dir": -1,
-     "score": -31.4
+     "score": -31.4,
+     "r1": 0.144
     },
     {
      "pair": "EUR/JPY",
      "dir": -1,
-     "score": -22.2
+     "score": -22.2,
+     "r1": 0.307
     },
     {
      "pair": "GBP/AUD",
      "dir": 1,
-     "score": 22.7
+     "score": 22.7,
+     "r1": -0.672
     },
     {
      "pair": "GBP/CAD",
      "dir": 1,
-     "score": 34.9
+     "score": 34.9,
+     "r1": -0.496
     },
     {
      "pair": "CAD/JPY",
      "dir": -1,
-     "score": -25.7
+     "score": -25.7,
+     "r1": 0.657
     },
     {
      "pair": "XAU/USD",
      "dir": -1,
-     "score": -21.6
+     "score": -21.6,
+     "r1": -0.432
     },
     {
      "pair": "XAG/USD",
      "dir": -1,
-     "score": -36.2
+     "score": -36.2,
+     "r1": 0.831
     },
     {
      "pair": "WTI/USD",
      "dir": -1,
-     "score": -41.9
+     "score": -41.9,
+     "r1": -1.387
     },
     {
      "pair": "Brent/USD",
      "dir": -1,
-     "score": -22.7
+     "score": -22.7,
+     "r1": -0.181
     }
    ]
   },
@@ -637,98 +682,112 @@
      "dir": -1,
      "score": -43.1,
      "pos": -67.7,
-     "mom": -6.8
+     "mom": -6.8,
+     "r1": -0.726
     },
     {
      "pair": "GBP/USD",
      "dir": -1,
      "score": -27.4,
      "pos": -31,
-     "mom": -3.2
+     "mom": -3.2,
+     "r1": -0.387
     },
     {
      "pair": "AUD/USD",
      "dir": -1,
      "score": -46.2,
      "pos": -66.5,
-     "mom": 8.1
+     "mom": 8.1,
+     "r1": -0.488
     },
     {
      "pair": "NZD/USD",
      "dir": -1,
      "score": -33.6,
      "pos": -57.2,
-     "mom": 2.3
+     "mom": 2.3,
+     "r1": -0.559
     },
     {
      "pair": "USD/JPY",
      "dir": 1,
      "score": 28.5,
      "pos": -4.5,
-     "mom": 91.2
+     "mom": 91.2,
+     "r1": 0.382
     },
     {
      "pair": "USD/CHF",
      "dir": 1,
      "score": 38.3,
      "pos": 29.7,
-     "mom": 89.6
+     "mom": 89.6,
+     "r1": 0.402
     },
     {
      "pair": "USD/CAD",
      "dir": 1,
      "score": 56.9,
      "pos": 57.2,
-     "mom": 90.9
+     "mom": 90.9,
+     "r1": 0.399
     },
     {
      "pair": "GBP/CAD",
      "dir": 1,
      "score": 29.5,
      "pos": 26.2,
-     "mom": 87.7
+     "mom": 87.7,
+     "r1": 0.023
     },
     {
      "pair": "NZD/CAD",
      "dir": 1,
      "score": 23.3,
      "pos": 0,
-     "mom": 93.2
+     "mom": 93.2,
+     "r1": -0.135
     },
     {
      "pair": "CAD/JPY",
      "dir": -1,
      "score": -28.4,
      "pos": -61.7,
-     "mom": 0.3
+     "mom": 0.3,
+     "r1": -0.028
     },
     {
      "pair": "XAU/USD",
      "dir": -1,
      "score": -29.7,
      "pos": -38.3,
-     "mom": -16.6
+     "mom": -16.6,
+     "r1": -1.585
     },
     {
      "pair": "XAG/USD",
      "dir": -1,
      "score": -47.7,
      "pos": -62.3,
-     "mom": -41.9
+     "mom": -41.9,
+     "r1": -0.498
     },
     {
      "pair": "WTI/USD",
      "dir": -1,
      "score": -60.9,
      "pos": -70.3,
-     "mom": -61.4
+     "mom": -61.4,
+     "r1": -0.358
     },
     {
      "pair": "Brent/USD",
      "dir": -1,
      "score": -38.9,
      "pos": -48.6,
-     "mom": -36.7
+     "mom": -36.7,
+     "r1": 2.312
     }
    ],
    "fade": [
@@ -736,90 +795,453 @@
      "pair": "USD/JPY",
      "dir": -1,
      "score": 28.5,
-     "mom": 91.2
+     "mom": 91.2,
+     "r1": 0.382
     },
     {
      "pair": "USD/CHF",
      "dir": -1,
      "score": 38.3,
-     "mom": 89.6
+     "mom": 89.6,
+     "r1": 0.402
     },
     {
      "pair": "USD/CAD",
      "dir": -1,
      "score": 56.9,
-     "mom": 90.9
+     "mom": 90.9,
+     "r1": 0.399
     },
     {
      "pair": "EUR/JPY",
      "dir": -1,
      "score": -14.6,
-     "mom": 84.4
+     "mom": 84.4,
+     "r1": -0.325
     },
     {
      "pair": "EUR/CHF",
      "dir": -1,
      "score": -4.8,
-     "mom": 82.8
+     "mom": 82.8,
+     "r1": -0.317
     },
     {
      "pair": "EUR/CAD",
      "dir": -1,
      "score": 13.8,
-     "mom": 84.1
+     "mom": 84.1,
+     "r1": -0.301
     },
     {
      "pair": "GBP/JPY",
      "dir": -1,
      "score": 1.1,
-     "mom": 88
+     "mom": 88,
+     "r1": 0.011
     },
     {
      "pair": "GBP/CHF",
      "dir": -1,
      "score": 10.9,
-     "mom": 86.4
+     "mom": 86.4,
+     "r1": 0.032
     },
     {
      "pair": "GBP/CAD",
      "dir": -1,
      "score": 29.5,
-     "mom": 87.7
+     "mom": 87.7,
+     "r1": 0.023
     },
     {
      "pair": "AUD/JPY",
      "dir": -1,
      "score": -17.7,
-     "mom": 99.4
+     "mom": 99.4,
+     "r1": -0.089
     },
     {
      "pair": "AUD/CHF",
      "dir": -1,
      "score": -7.9,
-     "mom": 97.7
+     "mom": 97.7,
+     "r1": 0.014
     },
     {
      "pair": "AUD/CAD",
      "dir": -1,
      "score": 10.7,
-     "mom": 99
+     "mom": 99,
+     "r1": -0.078
     },
     {
      "pair": "NZD/JPY",
      "dir": -1,
      "score": -5.1,
-     "mom": 93.5
+     "mom": 93.5,
+     "r1": -0.174
     },
     {
      "pair": "NZD/CHF",
      "dir": -1,
      "score": 4.7,
-     "mom": 91.9
+     "mom": 91.9,
+     "r1": -0.142
     },
     {
      "pair": "NZD/CAD",
      "dir": -1,
      "score": 23.3,
+     "mom": 93.2,
+     "r1": -0.135
+    }
+   ],
+   "live": [
+    {
+     "pair": "EUR/USD",
+     "dir": -1,
+     "score": -46.5,
+     "r1": -0.726
+    },
+    {
+     "pair": "GBP/USD",
+     "dir": -1,
+     "score": -36.9,
+     "r1": -0.387
+    },
+    {
+     "pair": "AUD/USD",
+     "dir": -1,
+     "score": -54,
+     "r1": -0.488
+    },
+    {
+     "pair": "NZD/USD",
+     "dir": -1,
+     "score": -31.9,
+     "r1": -0.559
+    },
+    {
+     "pair": "USD/CHF",
+     "dir": 1,
+     "score": 26.1,
+     "r1": 0.402
+    },
+    {
+     "pair": "USD/CAD",
+     "dir": 1,
+     "score": 52.3,
+     "r1": 0.399
+    },
+    {
+     "pair": "EUR/JPY",
+     "dir": -1,
+     "score": -41.6,
+     "r1": -0.325
+    },
+    {
+     "pair": "EUR/CHF",
+     "dir": -1,
+     "score": -20.4,
+     "r1": -0.317
+    },
+    {
+     "pair": "GBP/JPY",
+     "dir": -1,
+     "score": -32,
+     "r1": 0.011
+    },
+    {
+     "pair": "AUD/JPY",
+     "dir": -1,
+     "score": -49.2,
+     "r1": -0.089
+    },
+    {
+     "pair": "AUD/CHF",
+     "dir": -1,
+     "score": -27.9,
+     "r1": 0.014
+    },
+    {
+     "pair": "AUD/NZD",
+     "dir": -1,
+     "score": -22.1,
+     "r1": -0.017
+    },
+    {
+     "pair": "NZD/JPY",
+     "dir": -1,
+     "score": -27.1,
+     "r1": -0.174
+    },
+    {
+     "pair": "NZD/CAD",
+     "dir": 1,
+     "score": 20.4,
+     "r1": -0.135
+    },
+    {
+     "pair": "CAD/JPY",
+     "dir": -1,
+     "score": -47.5,
+     "r1": -0.028
+    },
+    {
+     "pair": "CAD/CHF",
+     "dir": -1,
+     "score": -26.2,
+     "r1": 0.086
+    },
+    {
+     "pair": "CHF/JPY",
+     "dir": -1,
+     "score": -21.3,
+     "r1": -0.015
+    },
+    {
+     "pair": "XAU/USD",
+     "dir": -1,
+     "score": -26.6,
+     "r1": -1.585
+    },
+    {
+     "pair": "XAG/USD",
+     "dir": -1,
+     "score": -44.3,
+     "r1": -0.498
+    },
+    {
+     "pair": "WTI/USD",
+     "dir": -1,
+     "score": -44.5,
+     "r1": -0.358
+    },
+    {
+     "pair": "Brent/USD",
+     "dir": -1,
+     "score": -29,
+     "r1": 2.312
+    }
+   ]
+  },
+  {
+   "cot": "2026-12-28",
+   "release": "2026-12-30",
+   "releaseDay": "Wed",
+   "frozen": "2027-01-02",
+   "momFrom": "2026-12-16",
+   "hybrid": [
+    {
+     "pair": "EUR/USD",
+     "dir": -1,
+     "score": -42.8,
+     "pos": -67.2,
+     "mom": -6.8
+    },
+    {
+     "pair": "GBP/USD",
+     "dir": -1,
+     "score": -21.8,
+     "pos": -19.7,
+     "mom": -3.2
+    },
+    {
+     "pair": "AUD/USD",
+     "dir": -1,
+     "score": -46,
+     "pos": -65.9,
+     "mom": 8.1
+    },
+    {
+     "pair": "NZD/USD",
+     "dir": -1,
+     "score": -32.9,
+     "pos": -55.7,
+     "mom": 2.3
+    },
+    {
+     "pair": "USD/JPY",
+     "dir": 1,
+     "score": 30.6,
+     "pos": -0.3,
+     "mom": 91.2
+    },
+    {
+     "pair": "USD/CHF",
+     "dir": 1,
+     "score": 36.7,
+     "pos": 26.4,
+     "mom": 89.6
+    },
+    {
+     "pair": "USD/CAD",
+     "dir": 1,
+     "score": 56.8,
+     "pos": 57,
+     "mom": 90.9
+    },
+    {
+     "pair": "EUR/GBP",
+     "dir": -1,
+     "score": -21.1,
+     "pos": -47.5,
+     "mom": -3.6
+    },
+    {
+     "pair": "GBP/AUD",
+     "dir": 1,
+     "score": 24.2,
+     "pos": 46.2,
+     "mom": -11.4
+    },
+    {
+     "pair": "GBP/CAD",
+     "dir": 1,
+     "score": 35.1,
+     "pos": 37.3,
+     "mom": 87.7
+    },
+    {
+     "pair": "NZD/CAD",
+     "dir": 1,
+     "score": 23.9,
+     "pos": 1.3,
+     "mom": 93.2
+    },
+    {
+     "pair": "CAD/JPY",
+     "dir": -1,
+     "score": -26.2,
+     "pos": -57.3,
+     "mom": 0.3
+    },
+    {
+     "pair": "CAD/CHF",
+     "dir": -1,
+     "score": -20.1,
+     "pos": -30.6,
+     "mom": -1.3
+    },
+    {
+     "pair": "XAU/USD",
+     "dir": -1,
+     "score": -31.2,
+     "pos": -41.4,
+     "mom": -16.6
+    },
+    {
+     "pair": "XAG/USD",
+     "dir": -1,
+     "score": -47.6,
+     "pos": -62.1,
+     "mom": -41.9
+    },
+    {
+     "pair": "WTI/USD",
+     "dir": -1,
+     "score": -60.8,
+     "pos": -70.1,
+     "mom": -61.4
+    },
+    {
+     "pair": "Brent/USD",
+     "dir": -1,
+     "score": -36.9,
+     "pos": -44.6,
+     "mom": -36.7
+    }
+   ],
+   "fade": [
+    {
+     "pair": "USD/JPY",
+     "dir": -1,
+     "score": 30.6,
+     "mom": 91.2
+    },
+    {
+     "pair": "USD/CHF",
+     "dir": -1,
+     "score": 36.7,
+     "mom": 89.6
+    },
+    {
+     "pair": "USD/CAD",
+     "dir": -1,
+     "score": 56.8,
+     "mom": 90.9
+    },
+    {
+     "pair": "EUR/JPY",
+     "dir": -1,
+     "score": -12.2,
+     "mom": 84.4
+    },
+    {
+     "pair": "EUR/CHF",
+     "dir": -1,
+     "score": -6.1,
+     "mom": 82.8
+    },
+    {
+     "pair": "EUR/CAD",
+     "dir": -1,
+     "score": 14,
+     "mom": 84.1
+    },
+    {
+     "pair": "GBP/JPY",
+     "dir": -1,
+     "score": 8.8,
+     "mom": 88
+    },
+    {
+     "pair": "GBP/CHF",
+     "dir": -1,
+     "score": 14.9,
+     "mom": 86.4
+    },
+    {
+     "pair": "GBP/CAD",
+     "dir": -1,
+     "score": 35.1,
+     "mom": 87.7
+    },
+    {
+     "pair": "AUD/JPY",
+     "dir": -1,
+     "score": -15.4,
+     "mom": 99.4
+    },
+    {
+     "pair": "AUD/CHF",
+     "dir": -1,
+     "score": -9.3,
+     "mom": 97.7
+    },
+    {
+     "pair": "AUD/CAD",
+     "dir": -1,
+     "score": 10.9,
+     "mom": 99
+    },
+    {
+     "pair": "NZD/JPY",
+     "dir": -1,
+     "score": -2.3,
+     "mom": 93.5
+    },
+    {
+     "pair": "NZD/CHF",
+     "dir": -1,
+     "score": 3.8,
+     "mom": 91.9
+    },
+    {
+     "pair": "NZD/CAD",
+     "dir": -1,
+     "score": 23.9,
      "mom": 93.2
     }
    ],
@@ -827,107 +1249,82 @@
     {
      "pair": "EUR/USD",
      "dir": -1,
-     "score": -46.5
-    },
-    {
-     "pair": "GBP/USD",
-     "dir": -1,
-     "score": -36.9
+     "score": -35.4
     },
     {
      "pair": "AUD/USD",
      "dir": -1,
-     "score": -54
-    },
-    {
-     "pair": "NZD/USD",
-     "dir": -1,
-     "score": -31.9
-    },
-    {
-     "pair": "USD/CHF",
-     "dir": 1,
-     "score": 26.1
+     "score": -37.7
     },
     {
      "pair": "USD/CAD",
      "dir": 1,
-     "score": 52.3
+     "score": 32.4
+    },
+    {
+     "pair": "EUR/GBP",
+     "dir": -1,
+     "score": -37.4
     },
     {
      "pair": "EUR/JPY",
      "dir": -1,
-     "score": -41.6
+     "score": -27.7
     },
     {
      "pair": "EUR/CHF",
      "dir": -1,
-     "score": -20.4
+     "score": -31.7
     },
     {
-     "pair": "GBP/JPY",
-     "dir": -1,
-     "score": -32
+     "pair": "GBP/AUD",
+     "dir": 1,
+     "score": 39.7
+    },
+    {
+     "pair": "GBP/NZD",
+     "dir": 1,
+     "score": 21.9
+    },
+    {
+     "pair": "GBP/CAD",
+     "dir": 1,
+     "score": 34.4
     },
     {
      "pair": "AUD/JPY",
      "dir": -1,
-     "score": -49.2
+     "score": -30.1
     },
     {
      "pair": "AUD/CHF",
      "dir": -1,
-     "score": -27.9
-    },
-    {
-     "pair": "AUD/NZD",
-     "dir": -1,
-     "score": -22.1
-    },
-    {
-     "pair": "NZD/JPY",
-     "dir": -1,
-     "score": -27.1
-    },
-    {
-     "pair": "NZD/CAD",
-     "dir": 1,
-     "score": 20.4
+     "score": -34.1
     },
     {
      "pair": "CAD/JPY",
      "dir": -1,
-     "score": -47.5
+     "score": -24.8
     },
     {
      "pair": "CAD/CHF",
      "dir": -1,
-     "score": -26.2
-    },
-    {
-     "pair": "CHF/JPY",
-     "dir": -1,
-     "score": -21.3
+     "score": -28.7
     },
     {
      "pair": "XAU/USD",
      "dir": -1,
-     "score": -26.6
+     "score": -21.5
     },
     {
      "pair": "XAG/USD",
      "dir": -1,
-     "score": -44.3
+     "score": -31.1
     },
     {
      "pair": "WTI/USD",
      "dir": -1,
-     "score": -44.5
-    },
-    {
-     "pair": "Brent/USD",
-     "dir": -1,
-     "score": -29
+     "score": -33
     }
    ]
   }

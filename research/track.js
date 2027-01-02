@@ -85,6 +85,14 @@ for (const w of T.weeks) for (const k of ['current', 'fade']) {
   const v = open.map(c => { const m = prov(c.pair, w.cot, w.entryAfter); return m == null ? null : m * c.dir; }).filter(x => x != null);
   if (v.length) console.log(`PROVISIONAL ${w.cot} ${k}: ${(100 * v.filter(x => x > 0).length / v.length).toFixed(0)}% win, ${(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2)}% avg (${v.length}), entry close -> latest close, not final`);
 }
+// 2027-01-02: watch item from research/t10.js: fade picks where the 4-week price move INTO entry went the same way as
+// momentum (price and positioning both stretched). Computed at scoring time from closes up to the entry day only.
+function m4(pair, cotDate, after) { const s = P[pair]; if (!s || !s.d) return null; const i = s.d.findIndex(d => d > (after || addDays(cotDate, 3)));
+  if (i < 20) return null; return (s.c[i] / s.c[i - 20] - 1) * 100; }
+{ const sub = [], rest = [];
+  for (const w of T.weeks) for (const c of w.fade) { if (c.r1 == null) continue; const m = m4(c.pair, w.cot, w.entryAfter); if (m == null) continue;
+    (Math.sign(m) === Math.sign(c.mom) ? sub : rest).push(c); }
+  console.log(`fade, 4w price WITH momentum (watch filter) 1w: ${f(stat(sub, 'r1'))} | other fades: ${f(stat(rest, 'r1'))}`); }
 const last = T.weeks[T.weeks.length - 1];
 console.log(`\nPicks for COT week ${last.cot} (entry = first close after ${last.entryAfter || addDays(last.cot, 3)})${last.substitute ? ' [' + last.substitute + ']' : ''}:`);
 console.log('Current calls: ' + last.current.map(c => `${c.pair} ${c.dir > 0 ? 'BUY' : 'SELL'} (${c.score})`).join(', '));
